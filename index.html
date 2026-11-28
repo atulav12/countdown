@@ -93,12 +93,12 @@
     .digit-animate {
       display: inline-block;
       animation: digitPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
+    /* Gentle toran garland sway (preserves horizontal centering) */
+    @keyframes toranSway {
     /* Gentle toran garland sway */
     @keyframes toranSway {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(2.5px); }
+      50% { transform: translateY(2px); }
     }
 
     .toran-sway {
@@ -135,35 +135,7 @@
     }
 
     .eq-playing .eq-bar-1 { animation: eqBounce 0.75s ease-in-out infinite; }
-    .eq-playing .eq-bar-2 { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
-    .eq-playing .eq-bar-3 { animation: eqBounce 0.85s ease-in-out infinite 0.3s; }
-    .eq-playing .eq-bar-4 { animation: eqBounce 0.65s ease-in-out infinite 0.1s; }
-
-    /* Slow vinyl spin when song plays */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .vinyl-spin {
-      animation: spinSlow 8s linear infinite;
-    }
-
-    /* Interactive Monogram Wax Seal Glow */
-    @keyframes sealPulse {
-      0%, 100% {
-        box-shadow: 0 8px 22px rgba(158, 123, 56, 0.28), 0 0 0 0 rgba(197, 160, 89, 0.35);
-      }
-      50% {
-        box-shadow: 0 10px 26px rgba(158, 123, 56, 0.38), 0 0 0 8px rgba(197, 160, 89, 0);
-      }
-    }
-
-    .wax-seal-pulse {
-      animation: sealPulse 3s ease-in-out infinite;
-    }
-
-    /* Falling Marigold, Rose Petal & Gold Sparkle Animation */
+    /* Falling Marigold, Rose Petal & Gold Sparkle Animation across Full Screen */
     @keyframes petalFall {
       0% {
         transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
@@ -183,9 +155,11 @@
 
     .blessing-petal {
       position: fixed;
-      top: -24px;
+      top: -28px;
+      display: block;
       pointer-events: none;
       z-index: 45;
+      will-change: transform, opacity;
       animation: petalFall var(--fall-dur, 4.5s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
@@ -202,9 +176,6 @@
   </style>
 </head>
 <body class="paper-texture min-h-screen flex flex-col justify-between relative selection:bg-champagne/20 selection:text-charcoal">
-
-  <!-- Rose Petals, Marigold & Gold Confetti Layer -->
-  <div id="petals-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-40" aria-hidden="true"></div>
 
   <!-- HTML5 Background Celebration Song Player (`song.mp3` beside `index.html`) -->
   <audio id="bg-music" loop autoplay preload="auto" src="song.mp3"></audio>
@@ -243,57 +214,57 @@
 
   <!-- Main Royal Indian Luxury Stationery Card -->
   <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
-    <article class="relative w-full max-w-3xl bg-[#FCFBF8]/95 backdrop-blur-md rounded-2xl shadow-stationery border border-champagne/35 p-6 sm:p-12 md:p-16 text-center overflow-hidden">
+    <article class="relative w-full max-w-3xl bg-[#FCFBF8]/95 backdrop-blur-md rounded-2xl shadow-stationery border border-champagne/35 px-8 py-8 sm:p-12 md:p-16 text-center overflow-hidden">
 
       <!-- Inner Hairline Gold Stationery Frame -->
       <div class="pointer-events-none absolute inset-3 sm:inset-5 rounded-xl border border-champagne/30"></div>
 
       <!-- Royal Awadhi Scalloped Arch (Mehrab) Watermark Frame honoring Lucknow -->
-      <svg class="pointer-events-none absolute inset-4 sm:inset-7 w-[calc(100%-2rem)] sm:w-[calc(100%-3.5rem)] h-[calc(100%-2rem)] sm:h-[calc(100%-3.5rem)] text-champagne/25" viewBox="0 0 600 820" preserveAspectRatio="none" fill="none">
-        <path d="M18 805 V145 Q18 85 85 72 Q145 60 190 38 Q255 8 300 4 Q345 8 410 38 Q455 60 515 72 Q582 85 582 145 V805 Z" stroke="currentColor" stroke-width="1.3" />
-        <path d="M26 797 V150 Q26 95 90 82 Q150 70 195 48 Q258 18 300 14 Q342 18 405 48 Q450 70 510 82 Q574 95 574 150 V797 Z" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 3" />
+      <svg class="pointer-events-none absolute inset-3.5 sm:inset-7 w-[calc(100%-1.75rem)] sm:w-[calc(100%-3.5rem)] h-[calc(100%-1.75rem)] sm:h-[calc(100%-3.5rem)] text-champagne/25" viewBox="0 0 600 820" preserveAspectRatio="none" fill="none">
+        <path d="M12 808 V115 Q12 68 82 58 Q145 48 192 32 Q255 12 300 8 Q345 12 408 32 Q455 48 518 58 Q588 68 588 115 V808 Z" stroke="currentColor" stroke-width="1.3" />
+        <path d="M20 800 V120 Q20 76 88 66 Q150 56 196 40 Q258 20 300 16 Q342 20 404 40 Q450 56 512 66 Q580 76 580 120 V800 Z" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 3" />
       </svg>
 
-      <!-- Marigold (Genda Phool) & Jasmine (Mogra) Garland Toran along Top Border -->
-      <svg class="toran-sway pointer-events-none absolute top-2.5 sm:top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-2xl h-12 sm:h-14" viewBox="0 0 640 60" fill="none">
+      <!-- Marigold (Genda Phool) & Jasmine (Mogra) Garland Toran symmetrically centered along Top Border -->
+      <svg class="toran-sway pointer-events-none absolute top-3 sm:top-4 inset-x-0 mx-auto w-[92%] max-w-2xl h-12 sm:h-14" viewBox="0 0 640 56" fill="none">
         <!-- Left & Right Draped Jasmine Swags -->
-        <path d="M20 6 Q170 42 320 12" stroke="#8C9A86" stroke-width="1.1" stroke-opacity="0.45" />
-        <path d="M320 12 Q470 42 620 6" stroke="#8C9A86" stroke-width="1.1" stroke-opacity="0.45" />
+        <path d="M16 4 Q168 38 320 8" stroke="#8C9A86" stroke-width="1.1" stroke-opacity="0.45" />
+        <path d="M320 8 Q472 38 624 4" stroke="#8C9A86" stroke-width="1.1" stroke-opacity="0.45" />
         <!-- Jasmine (Mogra) White-Ivory Buds -->
-        <circle cx="75" cy="18" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
-        <circle cx="125" cy="24" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
-        <circle cx="225" cy="22" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
-        <circle cx="275" cy="17" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
-        <circle cx="365" cy="17" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
-        <circle cx="415" cy="22" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
-        <circle cx="515" cy="24" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
-        <circle cx="565" cy="18" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="72" cy="15" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="122" cy="21" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="222" cy="19" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="272" cy="14" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="368" cy="14" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="418" cy="19" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="518" cy="21" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="568" cy="15" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
         <!-- Golden-Orange Marigold (Genda) Blossoms -->
-        <g transform="translate(175, 25)">
+        <g transform="translate(172, 22)">
           <circle r="7.5" fill="#E69D35" fill-opacity="0.24" />
           <circle r="5" fill="#E69D35" fill-opacity="0.58" />
           <circle r="2.2" fill="#C5A059" />
-          <line x1="0" y1="7.5" x2="0" y2="18" stroke="#C5A059" stroke-width="0.8" />
-          <circle cx="0" cy="20" r="2.2" fill="#E69D35" fill-opacity="0.7" />
+          <line x1="0" y1="7.5" x2="0" y2="17" stroke="#C5A059" stroke-width="0.8" />
+          <circle cx="0" cy="19" r="2.2" fill="#E69D35" fill-opacity="0.7" />
         </g>
-        <g transform="translate(465, 25)">
+        <g transform="translate(468, 22)">
           <circle r="7.5" fill="#E69D35" fill-opacity="0.24" />
           <circle r="5" fill="#E69D35" fill-opacity="0.58" />
           <circle r="2.2" fill="#C5A059" />
-          <line x1="0" y1="7.5" x2="0" y2="18" stroke="#C5A059" stroke-width="0.8" />
-          <circle cx="0" cy="20" r="2.2" fill="#E69D35" fill-opacity="0.7" />
+          <line x1="0" y1="7.5" x2="0" y2="17" stroke="#C5A059" stroke-width="0.8" />
+          <circle cx="0" cy="19" r="2.2" fill="#E69D35" fill-opacity="0.7" />
         </g>
         <!-- Center Sacred Lotus Drop -->
-        <g transform="translate(320, 14)">
-          <circle r="6" fill="#C5A059" fill-opacity="0.22" />
-          <circle r="3.2" fill="#C5A059" />
-          <line x1="0" y1="6" x2="0" y2="16" stroke="#C5A059" stroke-width="0.9" />
-          <circle cx="0" cy="18" r="2.5" fill="#E69D35" fill-opacity="0.75" />
+        <g transform="translate(320, 10)">
+          <circle r="5.5" fill="#C5A059" fill-opacity="0.22" />
+          <circle r="3" fill="#C5A059" />
+          <line x1="0" y1="5.5" x2="0" y2="13" stroke="#C5A059" stroke-width="0.9" />
+          <circle cx="0" cy="15" r="2.2" fill="#E69D35" fill-opacity="0.75" />
         </g>
       </svg>
 
       <!-- Card Content -->
-      <div class="relative z-10 flex flex-col items-center pt-5 sm:pt-6">
+      <div class="relative z-10 flex flex-col items-center pt-10 sm:pt-9 px-3 sm:px-6">
 
         <!-- Auspicious Sacred Kalash Emblem & Invocation -->
         <div class="mb-3 sm:mb-4 flex flex-col items-center">
@@ -319,7 +290,7 @@
         </div>
 
         <!-- Subtitle -->
-        <p id="display-subtitle" class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-charcoal-muted mb-2.5 sm:mb-3">
+        <p id="display-subtitle" class="font-sans text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-charcoal-muted max-w-[260px] sm:max-w-none leading-relaxed mb-2.5 sm:mb-3">
           Together with their families
         </p>
 
@@ -932,47 +903,50 @@
      * Release a festive Indian shower of Marigold blossoms, Rose petals & Gold sparkles
      */
     let blessingCount = 0;
-    function triggerBlessingShower() {
+    function triggerBlessingShower(showNotification = true) {
       const layer = document.getElementById("petals-layer");
       if (!layer) return;
 
-      blessingCount++;
-      const messages = [
-        `Shubh Aashirwad! Your blessings have been sent to ${currentConfig.names}!`,
-        `Thank you for showering ${currentConfig.names} with love & marigold wishes!`,
-        `Warmest blessings received for ${currentConfig.names}'s engagement!`
-      ];
-      showToast(messages[(blessingCount - 1) % messages.length]);
+      if (showNotification) {
+        blessingCount++;
+        const messages = [
+          `Shubh Aashirwad! Your blessings have been sent to ${currentConfig.names}!`,
+          `Thank you for showering ${currentConfig.names} with love & marigold wishes!`,
+          `Warmest blessings received for ${currentConfig.names}'s engagement!`
+        ];
+        showToast(messages[(blessingCount - 1) % messages.length]);
+      }
 
       const shapes = [
         // Golden-Orange Marigold Blossom (Genda Phool)
-        '<svg viewBox="0 0 24 24" class="w-full h-full"><circle cx="12" cy="12" r="9" fill="#E69D35" opacity="0.88"/><circle cx="12" cy="12" r="5.5" fill="#F2B84B" opacity="0.95"/><circle cx="12" cy="12" r="2.2" fill="#9E7B38"/></svg>',
+        '<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block;"><circle cx="12" cy="12" r="9" fill="#E69D35" opacity="0.88"/><circle cx="12" cy="12" r="5.5" fill="#F2B84B" opacity="0.95"/><circle cx="12" cy="12" r="2.2" fill="#9E7B38"/></svg>',
         // Blush Rose Petal
-        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C7 6 4 11 6 16c1.5 3.8 5.5 5 6 5s4.5-1.2 6-5c2-5-1-10-6-14z" fill="#DFC5BE" opacity="0.92"/></svg>',
+        '<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block;"><path d="M12 2C7 6 4 11 6 16c1.5 3.8 5.5 5 6 5s4.5-1.2 6-5c2-5-1-10-6-14z" fill="#DFC5BE" opacity="0.92"/></svg>',
         // Deep Rose Petal
-        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C7 6 4 11 6 16c1.5 3.8 5.5 5 6 5s4.5-1.2 6-5c2-5-1-10-6-14z" fill="#D4A59A" opacity="0.88"/></svg>',
+        '<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block;"><path d="M12 2C7 6 4 11 6 16c1.5 3.8 5.5 5 6 5s4.5-1.2 6-5c2-5-1-10-6-14z" fill="#D4A59A" opacity="0.88"/></svg>',
         // Gold Shimmer Diamond
-        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" fill="#C5A059" opacity="0.92"/></svg>'
+        '<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block;"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" fill="#C5A059" opacity="0.92"/></svg>'
       ];
 
-      const totalPetals = 36;
+      const totalPetals = showNotification ? 38 : 22;
       for (let i = 0; i < totalPetals; i++) {
         const item = document.createElement("div");
         item.className = "blessing-petal";
-        const size = 13 + Math.random() * 14;
+        const size = 14 + Math.random() * 14;
+        const startLeftVw = 2 + Math.random() * 94;
         item.style.width = `${size}px`;
         item.style.height = `${size}px`;
-        item.style.left = `${Math.random() * 98}%`;
-        item.style.setProperty("--drift", `${(Math.random() - 0.5) * 160}px`);
+        item.style.left = `${startLeftVw}vw`;
+        item.style.setProperty("--drift", `${(Math.random() - 0.5) * 180}px`);
         item.style.setProperty("--rot", `${(Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 360)}deg`);
-        item.style.setProperty("--fall-dur", `${3.2 + Math.random() * 2.4}s`);
-        item.style.animationDelay = `${Math.random() * 0.65}s`;
+        item.style.setProperty("--fall-dur", `${3.4 + Math.random() * 2.6}s`);
+        item.style.animationDelay = `${Math.random() * 0.8}s`;
         item.innerHTML = shapes[i % shapes.length];
         layer.appendChild(item);
 
         setTimeout(() => {
           if (item.parentNode) item.parentNode.removeChild(item);
-        }, 6500);
+        }, 7000);
       }
     }
 
@@ -985,17 +959,21 @@
 
       countdownInterval = setInterval(updateCountdown, 1000);
 
+      // Gentle welcome flower shower on load & ambient shower every 15 seconds across the screen
+      setTimeout(() => triggerBlessingShower(false), 1200);
+      setInterval(() => triggerBlessingShower(false), 15000);
+
       document.getElementById("header-audio-btn").addEventListener("click", toggleBackgroundSong);
       document.getElementById("floating-music-pill").addEventListener("click", toggleBackgroundSong);
       document.getElementById("download-ics-btn").addEventListener("click", downloadCalendarICS);
-      document.getElementById("shower-blessings-btn").addEventListener("click", triggerBlessingShower);
+      document.getElementById("shower-blessings-btn").addEventListener("click", () => triggerBlessingShower(true));
 
       const sealBtn = document.getElementById("monogram-seal-btn");
       if (sealBtn) {
         sealBtn.addEventListener("click", () => {
           firstInteractionHandled = true;
           if (!isSongPlaying) playBackgroundSong(false);
-          triggerBlessingShower();
+          triggerBlessingShower(true);
         });
       }
     });
