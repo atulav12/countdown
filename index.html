@@ -189,6 +189,20 @@
         type="button"
         title="Play or Pause Celebration Song"
         aria-label="Play or Pause Celebration Song"
+  <!-- Top Discreet Utility Bar (Celebration Song Toggle) -->
+  <header class="relative z-20 w-full max-w-4xl mx-auto px-5 pt-5 sm:pt-7 flex items-center justify-between">
+    <div class="flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-charcoal-muted font-sans">
+      <span class="w-1.5 h-1.5 rounded-full bg-champagne inline-block"></span>
+      <span>Save The Date</span>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <!-- Top Header Song Status Pill -->
+      <button
+        id="header-audio-btn"
+        type="button"
+        title="Play or Pause Celebration Song"
+        aria-label="Play or Pause Celebration Song"
         class="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-alabaster/80 backdrop-blur-sm border border-champagne/30 text-charcoal-muted hover:text-charcoal hover:border-champagne transition-all duration-300 text-xs font-sans shadow-sm cursor-pointer"
       >
         <span id="header-eq" class="flex items-end gap-[2px] h-3.5" aria-hidden="true">
@@ -197,20 +211,6 @@
           <span class="eq-bar eq-bar-3"></span>
         </span>
         <span id="header-audio-label" class="tracking-wider text-[11px]">Play Song</span>
-      </button>
-
-      <!-- Discreet Customize Modal Trigger -->
-      <button
-        id="open-customize-btn"
-        type="button"
-        title="Customize Details, Audio & Share Link"
-        aria-label="Customize Details"
-        class="p-2 rounded-full bg-alabaster/80 backdrop-blur-sm border border-champagne/30 text-charcoal-muted hover:text-champagne-dark hover:border-champagne transition-all duration-300 shadow-sm cursor-pointer"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <circle cx="12" cy="12" r="3" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-        </svg>
       </button>
     </div>
   </header>
@@ -449,174 +449,6 @@
     </div>
   </div>
 
-  <!-- CUSTOMIZE & SHAREABLE LINK MODAL -->
-  <div
-    id="customize-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/45 backdrop-blur-sm p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-  >
-    <div class="bg-alabaster border border-champagne/40 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
-      <div class="flex items-center justify-between border-b border-champagne/20 pb-4 mb-5">
-        <div>
-          <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl text-charcoal">Personalize Invitation</h2>
-          <p class="font-sans text-xs text-charcoal-muted mt-0.5">Preview changes live or generate a shareable URL</p>
-        </div>
-        <button
-          id="close-customize-btn"
-          type="button"
-          aria-label="Close modal"
-          class="p-2 rounded-full text-charcoal-muted hover:text-charcoal hover:bg-parchment transition-colors"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <form id="customize-form" class="space-y-4 font-sans text-sm">
-        <div>
-          <label for="input-names" class="block text-[11px] uppercase tracking-wider text-charcoal-muted mb-1">Couple Names</label>
-          <input
-            id="input-names"
-            type="text"
-            placeholder="e.g. Aarav & Meera"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-champagne/35 text-charcoal focus:outline-none focus:border-champagne"
-          />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="input-datetime" class="block text-[11px] uppercase tracking-wider text-charcoal-muted mb-1">Date &amp; Start Time</label>
-            <input
-              id="input-datetime"
-              type="datetime-local"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-champagne/35 text-charcoal focus:outline-none focus:border-champagne"
-            />
-          </div>
-          <div>
-            <label for="input-time-label" class="block text-[11px] uppercase tracking-wider text-charcoal-muted mb-1">Time Display Text</label>
-            <input
-              id="input-time-label"
-              type="text"
-              placeholder="e.g. 10:30 AM Onwards"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-champagne/35 text-charcoal focus:outline-none focus:border-champagne"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="input-venue" class="block text-[11px] uppercase tracking-wider text-charcoal-muted mb-1">Venue Name</label>
-            <input
-              id="input-venue"
-              type="text"
-              placeholder="e.g. Hotel Bandhan"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-champagne/35 text-charcoal focus:outline-none focus:border-champagne"
-            />
-          </div>
-          <div>
-            <label for="input-city" class="block text-[11px] uppercase tracking-wider text-charcoal-muted mb-1">City / Location</label>
-            <input
-              id="input-city"
-              type="text"
-              placeholder="e.g. Lucknow"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-champagne/35 text-charcoal focus:outline-none focus:border-champagne"
-            />
-          </div>
-        </div>
-
-        <!-- Background Celebration Song Settings & Local Audio Preview -->
-        <div class="p-3.5 rounded-xl bg-parchment/55 border border-champagne/30 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label for="input-audio-src" class="block text-[11px] uppercase tracking-wider text-champagne-dark font-medium">
-              Celebration Song Path / URL
-            </label>
-            <label
-              for="input-audio-file"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-champagne/40 text-[10px] uppercase tracking-wider text-charcoal hover:border-champagne transition-colors cursor-pointer"
-            >
-              <svg class="w-3 h-3 text-champagne-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="17 8 12 3 7 8" />
-                <line x1="12" y1="3" x2="12" y2="15" />
-              </svg>
-              <span>Test Local Audio File</span>
-            </label>
-            <input id="input-audio-file" type="file" accept="audio/*" class="hidden" />
-          </div>
-          <input
-            id="input-audio-src"
-            type="text"
-            placeholder="song.mp3"
-            class="w-full px-3 py-2 rounded-lg bg-white border border-champagne/35 text-xs text-charcoal focus:outline-none focus:border-champagne"
-          />
-          <p class="text-[11px] text-charcoal-muted leading-snug">
-            For GitHub Pages, place <code class="px-1 py-0.5 bg-white rounded text-charcoal">song.mp3</code> in the same folder as <code class="px-1 py-0.5 bg-white rounded text-charcoal">index.html</code>, or select your local audio file above to preview it immediately.
-          </p>
-        </div>
-
-        <div>
-          <label for="input-note" class="block text-[11px] uppercase tracking-wider text-charcoal-muted mb-1">Romantic Quote or Personal Note</label>
-          <textarea
-            id="input-note"
-            rows="2"
-            placeholder="Write a quote or personal message..."
-            class="w-full px-3.5 py-2 rounded-xl bg-white border border-champagne/35 text-charcoal focus:outline-none focus:border-champagne"
-          ></textarea>
-        </div>
-
-        <div>
-          <label for="input-author" class="block text-[11px] uppercase tracking-wider text-charcoal-muted mb-1">Quote Attribution (Optional)</label>
-          <input
-            id="input-author"
-            type="text"
-            placeholder="e.g. Maya Angelou (leave blank for personal note)"
-            class="w-full px-3.5 py-2 rounded-xl bg-white border border-champagne/35 text-charcoal focus:outline-none focus:border-champagne"
-          />
-        </div>
-
-        <!-- Generated Shareable URL Box -->
-        <div class="pt-2">
-          <label for="share-url-output" class="block text-[11px] uppercase tracking-wider text-champagne-dark font-medium mb-1">Shareable URL (with parameters)</label>
-          <div class="flex gap-2">
-            <input
-              id="share-url-output"
-              type="text"
-              readonly
-              class="w-full px-3 py-2 rounded-xl bg-parchment/70 border border-champagne/30 text-xs text-charcoal-muted select-all focus:outline-none"
-            />
-            <button
-              id="modal-copy-url-btn"
-              type="button"
-              class="px-4 py-2 rounded-xl bg-champagne text-white hover:bg-champagne-dark transition-colors text-xs uppercase tracking-wider shrink-0 cursor-pointer"
-            >
-              Copy
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-center justify-end gap-2.5 pt-4 border-t border-champagne/20">
-          <button
-            id="reset-defaults-btn"
-            type="button"
-            class="w-full sm:w-auto px-4 py-2.5 rounded-full border border-champagne/40 text-charcoal-muted hover:text-charcoal text-xs uppercase tracking-wider cursor-pointer"
-          >
-            Reset Defaults
-          </button>
-          <button
-            type="submit"
-            class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-charcoal text-alabaster hover:bg-champagne-dark transition-colors text-xs uppercase tracking-wider cursor-pointer"
-          >
-            Apply Preview
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     /**
      * DEFAULT CONFIGURATION FOR ATUL & SHWETA'S ENGAGEMENT
@@ -625,7 +457,7 @@
     const DEFAULT_CONFIG = {
       names: "Atul & Shweta",
       subtitle: "Together with their families",
-      eventDateISO: "2026-12-05T19:00:00+05:30",
+      eventDateISO: "2026-12-05T11:00:00+05:30",
       timeDisplay: "11:00 AM Onwards",
       venue: "Hotel Bandhan",
       city: "Lucknow",
@@ -638,416 +470,11 @@
     let currentConfig = { ...DEFAULT_CONFIG };
     let countdownInterval = null;
     let toastTimeout = null;
-    let localAudioObjectURL = null;
 
     /**
      * Parse optional URL query parameters so guests can open personalized links
      */
-    function loadConfigFromURL() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("names")) currentConfig.names = params.get("names");
-      if (params.get("subtitle")) currentConfig.subtitle = params.get("subtitle");
-      if (params.get("date")) currentConfig.eventDateISO = params.get("date");
-      if (params.get("time")) currentConfig.timeDisplay = params.get("time");
-      if (params.get("venue")) currentConfig.venue = params.get("venue");
-      if (params.get("city")) currentConfig.city = params.get("city");
-      if (params.get("song")) currentConfig.audioSrc = params.get("song");
-      if (params.get("note")) currentConfig.note = params.get("note");
-      if (params.get("author") !== null) currentConfig.quoteAuthor = params.get("author");
-    }
-
-    /**
-     * Build a clean shareable URL reflecting the current configuration
-     */
-    function buildShareableURL(cfg) {
-      const url = new URL(window.location.origin + window.location.pathname);
-      if (cfg.names !== DEFAULT_CONFIG.names) url.searchParams.set("names", cfg.names);
-      if (cfg.eventDateISO !== DEFAULT_CONFIG.eventDateISO) url.searchParams.set("date", cfg.eventDateISO);
-      if (cfg.timeDisplay !== DEFAULT_CONFIG.timeDisplay) url.searchParams.set("time", cfg.timeDisplay);
-      if (cfg.venue !== DEFAULT_CONFIG.venue) url.searchParams.set("venue", cfg.venue);
-      if (cfg.city !== DEFAULT_CONFIG.city) url.searchParams.set("city", cfg.city);
-      if (cfg.note !== DEFAULT_CONFIG.note) url.searchParams.set("note", cfg.note);
-      if (cfg.quoteAuthor !== DEFAULT_CONFIG.quoteAuthor) url.searchParams.set("author", cfg.quoteAuthor);
-      return url.toString();
-    }
-
-    /**
-     * Render couple names with an italicized champagne ampersand if "&" or "and" is present
-     */
-    function formatCoupleNames(rawNames) {
-      const container = document.getElementById("display-names");
-      container.textContent = "";
-      const match = rawNames.match(/^(.*?)\s*(&|\band\b)\s*(.*)$/i);
-      if (match) {
-        const [, first, connector, second] = match;
-        container.appendChild(document.createTextNode(first + " "));
-        const span = document.createElement("span");
-        span.className = "italic font-normal text-champagne";
-        span.textContent = connector;
-        container.appendChild(span);
-        container.appendChild(document.createTextNode(" " + second));
-      } else {
-        container.textContent = rawNames;
-      }
-    }
-
-    /**
-     * Format the target date nicely for the stationery card
-     */
-    function formatReadableDate(isoString) {
-      const dateObj = new Date(isoString);
-      if (isNaN(dateObj.getTime())) return "Saturday, December 5, 2026";
-      return dateObj.toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-      });
-    }
-
-    /**
-     * Apply currentConfig values across the DOM
-     */
-    function renderPageContent() {
-      document.title = `${currentConfig.names} — Engagement Countdown`;
-      document.getElementById("display-subtitle").textContent = currentConfig.subtitle;
-      formatCoupleNames(currentConfig.names);
-      document.getElementById("display-date").textContent = formatReadableDate(currentConfig.eventDateISO);
-      document.getElementById("display-time").textContent = currentConfig.timeDisplay;
-      document.getElementById("display-venue").textContent = currentConfig.venue;
-      document.getElementById("display-city").textContent = currentConfig.city;
-      document.getElementById("display-note").textContent = currentConfig.note;
-      document.getElementById("pill-song-title").textContent = currentConfig.songTitle || "Shagna Di Shab Aayi Re";
-
-      const authorEl = document.getElementById("display-quote-author");
-      if (currentConfig.quoteAuthor && currentConfig.quoteAuthor.trim() !== "") {
-        authorEl.textContent = `— ${currentConfig.quoteAuthor}`;
-        authorEl.classList.remove("hidden");
-      } else {
-        authorEl.classList.add("hidden");
-      }
-
-      updateCountdown();
-    }
-
-    /**
-     * Smoothly animate a digit change only when its value updates
-     */
-    function setDigitWithAnimation(elementId, newValue) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      const formatted = String(newValue).padStart(2, "0");
-      if (el.textContent !== formatted) {
-        el.textContent = formatted;
-        el.classList.remove("digit-animate");
-        void el.offsetWidth; // trigger reflow
-        el.classList.add("digit-animate");
-      }
-    }
-
-    /**
-     * Live countdown calculation loop
-     */
-    function updateCountdown() {
-      const targetTime = new Date(currentConfig.eventDateISO).getTime();
-      const now = Date.now();
-      const diff = targetTime - now;
-
-      const gridEl = document.getElementById("countdown-grid");
-      const bannerEl = document.getElementById("celebration-banner");
-
-      if (isNaN(targetTime) || diff <= 0) {
-        gridEl.classList.add("hidden");
-        bannerEl.classList.remove("hidden");
-        return;
-      }
-
-      gridEl.classList.remove("hidden");
-      bannerEl.classList.add("hidden");
-
-      const totalSeconds = Math.floor(diff / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      setDigitWithAnimation("cd-days", days);
-      setDigitWithAnimation("cd-hours", hours);
-      setDigitWithAnimation("cd-minutes", minutes);
-      setDigitWithAnimation("cd-seconds", seconds);
-    }
-
-    /**
-     * Generate & download a universal .ics Calendar file for guests
-     */
-    function downloadCalendarICS() {
-      const startDate = new Date(currentConfig.eventDateISO);
-      if (isNaN(startDate.getTime())) {
-        showToast("Please set a valid date first");
-        return;
-      }
-      const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000);
-
-      const toICSDate = (d) =>
-        d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-
-      const escapeICS = (str) =>
-        String(str).replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
-
-      const icsLines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Engagement Stationery//Countdown//EN",
-        "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
-        "BEGIN:VEVENT",
-        `UID:engagement-${startDate.getTime()}@savethedate`,
-        `DTSTAMP:${toICSDate(new Date())}`,
-        `DTSTART:${toICSDate(startDate)}`,
-        `DTEND:${toICSDate(endDate)}`,
-        `SUMMARY:${escapeICS(currentConfig.names + " — Engagement Celebration")}`,
-        `LOCATION:${escapeICS(currentConfig.venue + ", " + currentConfig.city)}`,
-        `DESCRIPTION:${escapeICS("We are thrilled to celebrate our engagement with you! " + currentConfig.note)}`,
-        "STATUS:CONFIRMED",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ];
-
-      const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${currentConfig.names.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-engagement.ics`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
-      showToast("Calendar invite (.ics) downloaded");
-    }
-
-    /**
-     * Copy text to clipboard using document.execCommand fallback for broad compatibility
-     */
-    function copyTextToClipboard(text, successMessage) {
-      const tempInput = document.createElement("textarea");
-      tempInput.value = text;
-      tempInput.setAttribute("readonly", "");
-      tempInput.style.position = "absolute";
-      tempInput.style.left = "-9999px";
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand("copy");
-        showToast(successMessage || "Copied to clipboard");
-      } catch (err) {
-        showToast("Unable to copy automatically");
-      }
-      document.body.removeChild(tempInput);
-    }
-
-    /**
-     * Non-blocking subtle toast feedback banner
-     */
-    function showToast(message) {
-      const toast = document.getElementById("toast-banner");
-      const msgEl = document.getElementById("toast-message");
-      msgEl.textContent = message;
-      toast.classList.remove("opacity-0", "translate-y-3");
-      toast.classList.add("opacity-100", "translate-y-0");
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove("opacity-100", "translate-y-0");
-        toast.classList.add("opacity-0", "translate-y-3");
-      }, 2800);
-    }
-
-    /**
-     * Create gentle floating champagne dust motes in the background
-     */
-    function initFloatingParticles() {
-      const container = document.getElementById("particles-container");
-      const count = 18;
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement("span");
-        dot.className = "particle";
-        const size = Math.random() * 6 + 3;
-        dot.style.width = `${size}px`;
-        dot.style.height = `${size}px`;
-        dot.style.left = `${Math.random() * 100}%`;
-        dot.style.top = `${Math.random() * 100}%`;
-        dot.style.setProperty("--dur", `${(Math.random() * 7 + 7).toFixed(1)}s`);
-        dot.style.setProperty("--delay", `${(Math.random() * 5).toFixed(1)}s`);
-        container.appendChild(dot);
-      }
-    }
-
-    /**
-     * Self-contained Web Audio API Festive Instrumental Fallback
-     * Plays automatically if `song.mp3` isn't present yet (e.g., in live preview),
-     * while seamlessly using your real `song.mp3` once uploaded to GitHub Pages!
-     */
-    let audioCtx = null;
-    let fallbackMelodyTimer = null;
-    let isAudioPlaying = false;
-    let usingFallbackSynth = false;
-    let firstInteractionHandled = false;
-    let fadeInterval = null;
-    let melodyStep = 0;
-
-    function playFallbackMelodyNote() {
-      if (!audioCtx || !isAudioPlaying || !usingFallbackSynth) return;
-      // Warm festive Raag Yaman / celebratory wedding scale notes (Hz)
-      const melody = [
-        261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25,
-        493.88, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 261.63
-      ];
-      const freq = melody[melodyStep % melody.length];
-      melodyStep++;
-
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const subOsc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-
-      subOsc.type = "triangle";
-      subOsc.frequency.setValueAtTime(freq * 2, now);
-
-      const subGain = audioCtx.createGain();
-      subGain.gain.setValueAtTime(0.008, now);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.04, now + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-
-      osc.connect(gain);
-      subOsc.connect(subGain);
-      subGain.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      subOsc.start(now);
-      osc.stop(now + 1.45);
-      subOsc.stop(now + 1.45);
-    }
-
-    function startFallbackSynth() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      usingFallbackSynth = true;
-      syncAudioUI(true);
-      clearInterval(fallbackMelodyTimer);
-      playFallbackMelodyNote();
-      fallbackMelodyTimer = setInterval(playFallbackMelodyNote, 650);
-    }
-
-    function stopFallbackSynth() {
-      usingFallbackSynth = false;
-      clearInterval(fallbackMelodyTimer);
-    }
-
-    function syncAudioUI(playing) {
-      isAudioPlaying = playing;
-      const headerLabel = document.getElementById("header-audio-label");
-      const headerEq = document.getElementById("header-eq");
-      const pillStatus = document.getElementById("pill-status-text");
-      const pillEq = document.getElementById("pill-eq");
-      const vinylDisc = document.getElementById("vinyl-disc");
-
-      if (playing) {
-        headerLabel.textContent = "Pause Song";
-        headerEq.classList.add("eq-playing");
-        pillStatus.textContent = usingFallbackSynth ? "Instrumental Preview" : "Now Playing";
-        pillEq.classList.add("eq-playing");
-        vinylDisc.classList.add("vinyl-spin");
-      } else {
-        headerLabel.textContent = "Play Song";
-        headerEq.classList.remove("eq-playing");
-        pillStatus.textContent = "Tap to Play Song";
-        pillEq.classList.remove("eq-playing");
-        vinylDisc.classList.remove("vinyl-spin");
-      }
-    }
-
-    function fadeAudioIn(audioEl, targetVolume = 0.85, durationMs = 1400) {
-      clearInterval(fadeInterval);
-      audioEl.volume = 0.05;
-      const steps = 28;
-      const stepTime = durationMs / steps;
-      const volumeStep = (targetVolume - audioEl.volume) / steps;
-
-      fadeInterval = setInterval(() => {
-        if (audioEl.paused) {
-          clearInterval(fadeInterval);
-          return;
-        }
-        const nextVol = Math.min(targetVolume, audioEl.volume + volumeStep);
-        audioEl.volume = nextVol;
-        if (nextVol >= targetVolume) {
-          clearInterval(fadeInterval);
-        }
-      }, stepTime);
-    }
-
-    function setAudioSource(src, autoPlayAfterLoad = false) {
-      stopFallbackSynth();
-      const audioEl = document.getElementById("bg-music");
-      audioEl.src = src;
-      audioEl.load();
-      if (autoPlayAfterLoad) {
-        playBackgroundSong(true);
-      }
-    }
-
-    function playBackgroundSong(silentError = false) {
-      const audioEl = document.getElementById("bg-music");
-      const playPromise = audioEl.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            stopFallbackSynth();
-            syncAudioUI(true);
-            fadeAudioIn(audioEl, 0.85, 1400);
-          })
-          .catch((err) => {
-            // If `song.mp3` isn't uploaded yet in preview, play the celebratory instrumental fallback
-            console.warn("MP3 file unavailable, switching to instrumental fallback:", err);
-            startFallbackSynth();
-            if (!silentError) {
-              showToast("Playing instrumental preview (upload song.mp3 on GitHub Pages for full track)");
-            }
-          });
-      }
-    }
-
-    function pauseBackgroundSong() {
-      const audioEl = document.getElementById("bg-music");
-      clearInterval(fadeInterval);
-      audioEl.pause();
-      stopFallbackSynth();
-      syncAudioUI(false);
-    }
-
-    function toggleBackgroundSong() {
-      firstInteractionHandled = true;
-      if (isAudioPlaying) {
-        pauseBackgroundSong();
-        showToast("Celebration song paused");
-      } else {
-        playBackgroundSong(false);
-      }
-    }
-
+// ... existing code ... -->
     /**
      * Unlock audio gently on the visitor's very first tap/click anywhere on the invitation
      */
@@ -1058,9 +485,7 @@
         // Avoid double-triggering if user clicked the dedicated music buttons directly
         if (
           e.target.closest("#floating-music-pill") ||
-          e.target.closest("#header-audio-btn") ||
-          e.target.closest("#open-customize-btn") ||
-          e.target.closest("#customize-modal")
+          e.target.closest("#header-audio-btn")
         ) {
           return;
         }
@@ -1069,50 +494,6 @@
 
       document.addEventListener("click", unlockHandler, { once: true });
       document.addEventListener("touchstart", unlockHandler, { once: true, passive: true });
-    }
-
-    /**
-     * Modal helpers for live customization & share link generation
-     */
-    function openCustomizeModal() {
-      const modal = document.getElementById("customize-modal");
-      document.getElementById("input-names").value = currentConfig.names;
-      // Format ISO string to YYYY-MM-DDTHH:mm for datetime-local input
-      document.getElementById("input-datetime").value = currentConfig.eventDateISO.slice(0, 16);
-      document.getElementById("input-time-label").value = currentConfig.timeDisplay;
-      document.getElementById("input-venue").value = currentConfig.venue;
-      document.getElementById("input-city").value = currentConfig.city;
-      document.getElementById("input-audio-src").value = currentConfig.audioSrc.startsWith("blob:")
-        ? ""
-        : currentConfig.audioSrc;
-      document.getElementById("input-note").value = currentConfig.note;
-      document.getElementById("input-author").value = currentConfig.quoteAuthor;
-      document.getElementById("share-url-output").value = buildShareableURL(currentConfig);
-
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeCustomizeModal() {
-      const modal = document.getElementById("customize-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function getFormConfig() {
-      const rawDate = document.getElementById("input-datetime").value;
-      const typedAudioSrc = document.getElementById("input-audio-src").value.trim();
-      return {
-        ...currentConfig,
-        names: document.getElementById("input-names").value.trim() || DEFAULT_CONFIG.names,
-        eventDateISO: rawDate ? `${rawDate}:00+05:30` : DEFAULT_CONFIG.eventDateISO,
-        timeDisplay: document.getElementById("input-time-label").value.trim() || DEFAULT_CONFIG.timeDisplay,
-        venue: document.getElementById("input-venue").value.trim() || DEFAULT_CONFIG.venue,
-        city: document.getElementById("input-city").value.trim() || DEFAULT_CONFIG.city,
-        audioSrc: typedAudioSrc || (localAudioObjectURL ? localAudioObjectURL : DEFAULT_CONFIG.audioSrc),
-        note: document.getElementById("input-note").value.trim() || DEFAULT_CONFIG.note,
-        quoteAuthor: document.getElementById("input-author").value.trim()
-      };
     }
 
     // Initialize everything on DOMContentLoaded
@@ -1136,77 +517,9 @@
       document.getElementById("header-audio-btn").addEventListener("click", toggleBackgroundSong);
       document.getElementById("floating-music-pill").addEventListener("click", toggleBackgroundSong);
 
-      // Handle local audio file selection in settings modal for instant preview
-      document.getElementById("input-audio-file").addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        if (localAudioObjectURL) {
-          URL.revokeObjectURL(localAudioObjectURL);
-        }
-        localAudioObjectURL = URL.createObjectURL(file);
-        currentConfig.audioSrc = localAudioObjectURL;
-        currentConfig.songTitle = file.name.replace(/\.[^/.]+$/, "");
-        document.getElementById("input-audio-src").value = file.name;
-        document.getElementById("pill-song-title").textContent = currentConfig.songTitle;
-        setAudioSource(localAudioObjectURL, true);
-        showToast(`Playing "${currentConfig.songTitle}"`);
-      });
-
       // Handle audio load errors gracefully
       document.getElementById("bg-music").addEventListener("error", () => {
         syncAudioUI(false);
-      });
-
-      document.getElementById("open-customize-btn").addEventListener("click", openCustomizeModal);
-      document.getElementById("close-customize-btn").addEventListener("click", closeCustomizeModal);
-
-      // Close modal when clicking backdrop
-      document.getElementById("customize-modal").addEventListener("click", (e) => {
-        if (e.target.id === "customize-modal") {
-          closeCustomizeModal();
-        }
-      });
-
-      // Live update share URL output as user types inside modal
-      document.getElementById("customize-form").addEventListener("input", () => {
-        const draft = getFormConfig();
-        document.getElementById("share-url-output").value = buildShareableURL(draft);
-      });
-
-      // Copy URL from modal
-      document.getElementById("modal-copy-url-btn").addEventListener("click", () => {
-        const draft = getFormConfig();
-        const url = buildShareableURL(draft);
-        document.getElementById("share-url-output").value = url;
-        copyTextToClipboard(url, "Custom link copied to clipboard");
-      });
-
-      // Apply customized preview
-      document.getElementById("customize-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const prevAudioSrc = currentConfig.audioSrc;
-        currentConfig = getFormConfig();
-
-        if (currentConfig.audioSrc !== prevAudioSrc) {
-          setAudioSource(currentConfig.audioSrc, isAudioPlaying);
-        }
-
-        // Update browser URL cleanly without reloading
-        const newUrl = buildShareableURL(currentConfig);
-        window.history.replaceState({}, "", newUrl);
-        renderPageContent();
-        closeCustomizeModal();
-        showToast("Invitation preview updated");
-      });
-
-      // Reset to script defaults
-      document.getElementById("reset-defaults-btn").addEventListener("click", () => {
-        currentConfig = { ...DEFAULT_CONFIG };
-        setAudioSource(currentConfig.audioSrc, false);
-        window.history.replaceState({}, "", window.location.pathname);
-        renderPageContent();
-        closeCustomizeModal();
-        showToast("Reset to default configuration");
       });
     });
   </script>
