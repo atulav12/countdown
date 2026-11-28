@@ -93,8 +93,8 @@
     .digit-animate {
       display: inline-block;
       animation: digitPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    /* Gentle toran garland sway (preserves horizontal centering) */
-    @keyframes toranSway {
+    }
+
     /* Gentle toran garland sway */
     @keyframes toranSway {
       0%, 100% { transform: translateY(0px); }
@@ -103,6 +103,41 @@
 
     .toran-sway {
       animation: toranSway 6s ease-in-out infinite;
+    }
+
+    /* Choreographed Cinema Reveal Entrance */
+    @keyframes cinemaRevealUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .cinema-reveal {
+      opacity: 0;
+      animation: cinemaRevealUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .reveal-delay-1 { animation-delay: 0.15s; }
+    .reveal-delay-2 { animation-delay: 0.4s; }
+    .reveal-delay-3 { animation-delay: 0.65s; }
+    .reveal-delay-4 { animation-delay: 0.9s; }
+    .reveal-delay-5 { animation-delay: 1.15s; }
+    .reveal-delay-6 { animation-delay: 1.4s; }
+
+    /* Glowing Brass Diya Flame Flicker */
+    @keyframes diyaFlame {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+      50% { transform: scale(1.14) rotate(2deg); opacity: 1; }
+    }
+
+    .diya-flame {
+      transform-origin: center bottom;
+      animation: diyaFlame 1.8s ease-in-out infinite;
     }
 
     /* Celebratory gold shimmer text */
@@ -120,21 +155,6 @@
       }
     }
 
-    /* Equalizer bar animation for background song pill */
-    @keyframes eqBounce {
-      0%, 100% { height: 4px; }
-      50% { height: 14px; }
-    }
-
-    .eq-bar {
-      width: 2.5px;
-      height: 4px;
-      border-radius: 9999px;
-      background-color: #C5A059;
-      transition: height 0.2s ease;
-    }
-
-    .eq-playing .eq-bar-1 { animation: eqBounce 0.75s ease-in-out infinite; }
     /* Falling Marigold, Rose Petal & Gold Sparkle Animation across Full Screen */
     @keyframes petalFall {
       0% {
@@ -177,40 +197,24 @@
 </head>
 <body class="paper-texture min-h-screen flex flex-col justify-between relative selection:bg-champagne/20 selection:text-charcoal">
 
+  <!-- Full-Screen Petal & Marigold Shower Layer -->
+  <div id="petals-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-40" aria-hidden="true"></div>
+
   <!-- HTML5 Background Celebration Song Player (`song.mp3` beside `index.html`) -->
   <audio id="bg-music" loop autoplay preload="auto" src="song.mp3"></audio>
+
+  <!-- Full-Screen Marigold, Rose Petal & Gold Sparkle Shower Layer -->
+  <div id="petals-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-40" aria-hidden="true"></div>
 
   <!-- Ambient Floating Gold Dust Particles Container -->
   <div id="particles-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
 
+  <!-- Full-Screen Marigold & Rose Petal Shower Container -->
+  <div id="petals-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-40" aria-hidden="true"></div>
+
   <!-- Soft Top-Left & Bottom-Right Radial Watercolor Washes -->
   <div class="fixed -top-32 -left-32 w-96 h-96 rounded-full bg-blush/20 blur-3xl pointer-events-none z-0" aria-hidden="true"></div>
   <div class="fixed -bottom-32 -right-32 w-96 h-96 rounded-full bg-marigold/10 blur-3xl pointer-events-none z-0" aria-hidden="true"></div>
-
-  <!-- Top Discreet Utility Bar (Celebration Song Toggle) -->
-  <header class="relative z-20 w-full max-w-4xl mx-auto px-5 pt-5 sm:pt-7 flex items-center justify-between">
-    <div class="flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-charcoal-muted font-sans">
-      <span class="w-1.5 h-1.5 rounded-full bg-champagne inline-block"></span>
-      <span>Save The Date</span>
-    </div>
-
-    <div class="flex items-center gap-2.5">
-      <button
-        id="header-audio-btn"
-        type="button"
-        title="Play or Pause Celebration Song"
-        aria-label="Play or Pause Celebration Song"
-        class="group flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-alabaster/90 backdrop-blur-sm border border-champagne/35 text-charcoal-muted hover:text-charcoal hover:border-champagne transition-all duration-300 text-xs font-sans shadow-sm cursor-pointer"
-      >
-        <span id="header-eq" class="flex items-end gap-[2px] h-3.5" aria-hidden="true">
-          <span class="eq-bar eq-bar-1"></span>
-          <span class="eq-bar eq-bar-2"></span>
-          <span class="eq-bar eq-bar-3"></span>
-        </span>
-        <span id="header-audio-label" class="tracking-wider text-[11px]">Play Song</span>
-      </button>
-    </div>
-  </header>
 
   <!-- Main Royal Indian Luxury Stationery Card -->
   <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
@@ -223,6 +227,26 @@
       <svg class="pointer-events-none absolute inset-3.5 sm:inset-7 w-[calc(100%-1.75rem)] sm:w-[calc(100%-3.5rem)] h-[calc(100%-1.75rem)] sm:h-[calc(100%-3.5rem)] text-champagne/25" viewBox="0 0 600 820" preserveAspectRatio="none" fill="none">
         <path d="M12 808 V115 Q12 68 82 58 Q145 48 192 32 Q255 12 300 8 Q345 12 408 32 Q455 48 518 58 Q588 68 588 115 V808 Z" stroke="currentColor" stroke-width="1.3" />
         <path d="M20 800 V120 Q20 76 88 66 Q150 56 196 40 Q258 20 300 16 Q342 20 404 40 Q450 56 512 66 Q580 76 580 120 V800 Z" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 3" />
+      </svg>
+
+      <!-- Glowing Hanging Brass Diyas on Left & Right Arch Shoulders -->
+      <svg class="pointer-events-none absolute top-14 sm:top-16 left-5 sm:left-11 w-7 h-16 sm:w-8 sm:h-20 text-champagne" viewBox="0 0 36 84" fill="none">
+        <line x1="18" y1="0" x2="18" y2="42" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2" />
+        <circle cx="18" cy="22" r="2" fill="#DFC48C" />
+        <ellipse class="diya-flame" cx="18" cy="36" rx="5.5" ry="8" fill="#E69D35" fill-opacity="0.28" />
+        <path class="diya-flame" d="M18 29 C15 34 15 39 18 41 C21 39 21 34 18 29 Z" fill="#E69D35" />
+        <path d="M7 44 C7 52 12 56 18 56 C24 56 29 52 29 44 Z" fill="#C5A059" fill-opacity="0.22" stroke="currentColor" stroke-width="1.1" />
+        <line x1="18" y1="56" x2="18" y2="66" stroke="currentColor" stroke-width="0.9" />
+        <circle cx="18" cy="68" r="2.2" fill="#E69D35" fill-opacity="0.75" />
+      </svg>
+      <svg class="pointer-events-none absolute top-14 sm:top-16 right-5 sm:right-11 w-7 h-16 sm:w-8 sm:h-20 text-champagne" viewBox="0 0 36 84" fill="none">
+        <line x1="18" y1="0" x2="18" y2="42" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2" />
+        <circle cx="18" cy="22" r="2" fill="#DFC48C" />
+        <ellipse class="diya-flame" cx="18" cy="36" rx="5.5" ry="8" fill="#E69D35" fill-opacity="0.28" />
+        <path class="diya-flame" d="M18 29 C15 34 15 39 18 41 C21 39 21 34 18 29 Z" fill="#E69D35" />
+        <path d="M7 44 C7 52 12 56 18 56 C24 56 29 52 29 44 Z" fill="#C5A059" fill-opacity="0.22" stroke="currentColor" stroke-width="1.1" />
+        <line x1="18" y1="56" x2="18" y2="66" stroke="currentColor" stroke-width="0.9" />
+        <circle cx="18" cy="68" r="2.2" fill="#E69D35" fill-opacity="0.75" />
       </svg>
 
       <!-- Marigold (Genda Phool) & Jasmine (Mogra) Garland Toran symmetrically centered along Top Border -->
@@ -266,23 +290,33 @@
       <!-- Card Content -->
       <div class="relative z-10 flex flex-col items-center pt-10 sm:pt-9 px-3 sm:px-6">
 
-        <!-- Auspicious Sacred Kalash Emblem & Invocation -->
-        <div class="mb-3 sm:mb-4 flex flex-col items-center">
-          <svg class="w-12 h-12 sm:w-14 sm:h-14 text-champagne mb-1.5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
-            <!-- Coconut (Nariyal) -->
-            <ellipse cx="32" cy="23" rx="6.5" ry="7.5" fill="#DFC48C" fill-opacity="0.22" />
-            <!-- Five Mango Leaves (Aam Pallav) -->
-            <path d="M25 27 C17 21 13 23 15 28 C18 31 23 30 25 27 Z" fill="#8C9A86" fill-opacity="0.25" />
-            <path d="M39 27 C47 21 51 23 49 28 C46 31 41 30 39 27 Z" fill="#8C9A86" fill-opacity="0.25" />
-            <path d="M26 23 C20 14 23 10 27 14 C29 17 28 21 26 23 Z" fill="#8C9A86" fill-opacity="0.25" />
-            <path d="M38 23 C44 14 41 10 37 14 C35 17 36 21 38 23 Z" fill="#8C9A86" fill-opacity="0.25" />
-            <!-- Sacred Kalash Pot -->
-            <path d="M24 30 H40 L37.5 34 C43 37.5 44.5 45.5 40 51.5 C37.5 54.5 26.5 54.5 24 51.5 C19.5 45.5 21 37.5 26.5 34 Z" fill="#C5A059" fill-opacity="0.12" />
-            <!-- Auspicious Swastik Dot Accent on Kalash -->
-            <circle cx="32" cy="43" r="1.8" fill="#C5A059" stroke="none" />
-            <path d="M28 43 H36 M32 39 V47" stroke-width="0.9" stroke-linecap="round" />
-            <!-- Base Pedestal -->
-            <path d="M25 54.5 H39" stroke-linecap="round" />
+        <!-- Auspicious Lord Ganesha Emblem & Invocation -->
+        <div class="cinema-reveal reveal-delay-1 mb-3 sm:mb-4 flex flex-col items-center">
+          <svg class="w-14 h-14 sm:w-16 sm:h-16 text-champagne mb-1.5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Sacred Halo Aura -->
+            <circle cx="32" cy="28" r="17" stroke-opacity="0.3" stroke-dasharray="2 2.5" />
+            <!-- Mukut (Three-Tiered Crown) -->
+            <path d="M26 17 L32 9 L38 17 Z" fill="#DFC48C" fill-opacity="0.28" />
+            <path d="M24 20 H40" />
+            <circle cx="32" cy="7.5" r="1.3" fill="#C5A059" stroke="none" />
+            <!-- Forehead & Tilak -->
+            <path d="M25 21 C25 17 39 17 39 21" />
+            <path d="M32 18.5 V21.5" stroke="#E69D35" stroke-width="1.2" />
+            <!-- Large Graceful Ears -->
+            <path d="M24 22 C17 20 14 26 17 32 C19 35 23 34 25 31" fill="#C5A059" fill-opacity="0.1" />
+            <path d="M40 22 C47 20 50 26 47 32 C45 35 41 34 39 31" fill="#C5A059" fill-opacity="0.1" />
+            <!-- Eyes -->
+            <path d="M27.5 25 Q29 24 30.2 25" />
+            <path d="M33.8 25 Q35 24 36.5 25" />
+            <!-- Curved Trunk (Vamamukhi) -->
+            <path d="M30 27 C30 33 29 39 24.5 40.5 C22 41.2 21 39 22.5 37.5" stroke-width="1.45" />
+            <path d="M34 27 C34 33 32.5 41.5 26 43.5 C22.5 44.5 19.5 42 20.5 39" />
+            <!-- Tusks -->
+            <path d="M27 32 L25 34.5" />
+            <path d="M36 32 L38.5 34" />
+            <!-- Lotus Base Pedestal -->
+            <path d="M21 51 C26 48 38 48 43 51" />
+            <path d="M24 54 H40" />
           </svg>
           <p class="font-devanagari text-xs sm:text-sm tracking-[0.18em] text-champagne-dark font-medium">
             ॥ श्री गणेशाय नमः ॥
@@ -290,22 +324,22 @@
         </div>
 
         <!-- Subtitle -->
-        <p id="display-subtitle" class="font-sans text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-charcoal-muted max-w-[260px] sm:max-w-none leading-relaxed mb-2.5 sm:mb-3">
+        <p id="display-subtitle" class="cinema-reveal reveal-delay-2 font-sans text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-charcoal-muted max-w-[260px] sm:max-w-none leading-relaxed mb-2.5 sm:mb-3">
           Together with their families
         </p>
 
         <!-- Couple Names -->
-        <h1 id="display-names" class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-charcoal leading-[1.1] mb-3 sm:mb-4">
+        <h1 id="display-names" class="cinema-reveal reveal-delay-2 font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-charcoal leading-[1.1] mb-3 sm:mb-4">
           Atul <span class="italic font-normal text-champagne">&amp;</span> Shweta
         </h1>
 
         <!-- Invitation Line -->
-        <p class="font-serif italic text-lg sm:text-2xl text-charcoal-muted max-w-md mx-auto mb-6 sm:mb-8">
+        <p class="cinema-reveal reveal-delay-3 font-serif italic text-lg sm:text-2xl text-charcoal-muted max-w-md mx-auto mb-6 sm:mb-8">
           joyfully invite you to count down the moments until our engagement celebration
         </p>
 
         <!-- Royal Lotus & Gold Divider -->
-        <div class="flex items-center justify-center gap-3 w-full max-w-xs mx-auto mb-7 sm:mb-9">
+        <div class="cinema-reveal reveal-delay-3 flex items-center justify-center gap-3 w-full max-w-xs mx-auto mb-7 sm:mb-9">
           <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-champagne/60"></span>
           <svg class="w-6 h-4 text-champagne" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.2">
             <path d="M18 3 C15 9 15 14 18 18 C21 14 21 9 18 3 Z" fill="#C5A059" fill-opacity="0.2" />
@@ -318,7 +352,7 @@
         </div>
 
         <!-- LIVE COUNTDOWN TIMER -->
-        <section aria-label="Engagement Countdown Timer" class="w-full max-w-xl mx-auto mb-8 sm:mb-10">
+        <section aria-label="Engagement Countdown Timer" class="cinema-reveal reveal-delay-4 w-full max-w-xl mx-auto mb-8 sm:mb-10">
           <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-5">
             <!-- Days -->
             <div class="bg-alabaster/90 rounded-xl border border-champagne/30 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
@@ -357,7 +391,7 @@
         </section>
 
         <!-- EVENT DETAILS SECTION (Date, Time, Venue) -->
-        <section aria-label="Event Details" class="w-full max-w-lg mx-auto mb-7 sm:mb-9">
+        <section aria-label="Event Details" class="cinema-reveal reveal-delay-5 w-full max-w-lg mx-auto mb-7 sm:mb-9">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 border-y border-champagne/25 py-5 sm:py-6 px-2">
             <!-- Date & Time -->
             <div class="flex flex-col items-center justify-center sm:border-r sm:border-champagne/20 sm:pr-4">
@@ -398,7 +432,7 @@
         </section>
 
         <!-- TRADITIONAL SANSKRIT BLESSING VERSE (Shubh Aashirwad) -->
-        <blockquote class="max-w-md mx-auto mb-7 sm:mb-9 px-2">
+        <blockquote class="cinema-reveal reveal-delay-6 max-w-md mx-auto mb-7 sm:mb-9 px-2">
           <p class="font-devanagari text-sm sm:text-base text-champagne-dark mb-1.5 tracking-wide">
             “यदा ते हृदयम् मम, तदा ते हृदयम् मम”
           </p>
@@ -411,7 +445,7 @@
         </blockquote>
 
         <!-- CLEAN TWO-BUTTON ACTION BAR: Save the Date & Send Blessings -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md mx-auto mb-8 sm:mb-9">
+        <div class="cinema-reveal reveal-delay-6 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md mx-auto mb-8 sm:mb-9">
           <button
             id="download-ics-btn"
             type="button"
@@ -439,7 +473,7 @@
         </div>
 
         <!-- FAMILY HOST SIGNATURE & INTERACTIVE GOLD WAX SEAL -->
-        <div class="pt-5 border-t border-champagne/20 w-full max-w-sm mx-auto flex flex-col items-center">
+        <div class="cinema-step pt-5 border-t border-champagne/20 w-full max-w-sm mx-auto flex flex-col items-center" style="--reveal-delay: 1.8s;">
           <button
             id="monogram-seal-btn"
             type="button"
@@ -464,43 +498,11 @@
   </main>
 
   <!-- Minimal Editorial Footer -->
-  <footer class="relative z-10 pb-20 sm:pb-8 pt-2 text-center px-4">
+  <footer class="relative z-10 pb-8 pt-2 text-center px-4">
     <p class="font-sans text-[10px] uppercase tracking-[0.25em] text-charcoal-muted/80">
       We seek your presence &amp; blessings on this auspicious occasion
     </p>
   </footer>
-
-  <!-- Floating Bottom-Right Vinyl Music Pill Control -->
-  <div class="fixed bottom-5 right-5 z-30">
-    <button
-      id="floating-music-pill"
-      type="button"
-      aria-label="Toggle Celebration Song"
-      class="group flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-champagne/45 shadow-stationery hover:border-champagne transition-all duration-300 cursor-pointer"
-    >
-      <span id="vinyl-disc" class="w-8 h-8 rounded-full bg-charcoal border border-champagne/60 flex items-center justify-center shrink-0 shadow-inner">
-        <span class="w-3 h-3 rounded-full bg-champagne flex items-center justify-center">
-          <span class="w-1 h-1 rounded-full bg-alabaster"></span>
-        </span>
-      </span>
-
-      <span class="flex flex-col items-start text-left max-w-[175px] sm:max-w-[210px]">
-        <span id="pill-status-text" class="font-sans text-[9px] uppercase tracking-[0.2em] text-champagne-dark font-medium">
-          Tap to Play Song
-        </span>
-        <span id="pill-song-title" class="font-serif italic text-sm text-charcoal truncate w-full leading-tight">
-          Shagna Di Shab Aayi Re
-        </span>
-      </span>
-
-      <span id="pill-eq" class="flex items-end gap-[2.5px] h-3.5 pl-1" aria-hidden="true">
-        <span class="eq-bar eq-bar-1"></span>
-        <span class="eq-bar eq-bar-2"></span>
-        <span class="eq-bar eq-bar-3"></span>
-        <span class="eq-bar eq-bar-4"></span>
-      </span>
-    </button>
-  </div>
 
   <!-- Toast Notification Banner -->
   <div
@@ -575,7 +577,6 @@
       document.getElementById("display-venue").textContent = currentConfig.venue;
       document.getElementById("display-city").textContent = currentConfig.city;
       document.getElementById("display-time").textContent = currentConfig.timeDisplay;
-      document.getElementById("pill-song-title").textContent = currentConfig.songTitle || "Shagna Di Shab Aayi Re";
 
       const mapQuery = encodeURIComponent(`${currentConfig.venue}, ${currentConfig.city}`);
       const mapLinkEl = document.getElementById("venue-map-link");
@@ -735,37 +736,14 @@
 
     /**
      * HTML5 Background Celebration Song Controller + Festive Instrumental Fallback
+     * Plays automatically on load; stops on touch/click and resumes on next touch/click
      */
     let isSongPlaying = false;
     let fadeInterval = null;
-    let firstInteractionHandled = false;
+    let awaitingInitialGesture = false;
     let fallbackAudioCtx = null;
     let fallbackTimer = null;
     let isUsingFallback = false;
-
-    function syncAudioUI(playing) {
-      isSongPlaying = playing;
-
-      const headerEq = document.getElementById("header-eq");
-      const headerLabel = document.getElementById("header-audio-label");
-      const pillEq = document.getElementById("pill-eq");
-      const pillStatus = document.getElementById("pill-status-text");
-      const vinylDisc = document.getElementById("vinyl-disc");
-
-      if (playing) {
-        headerEq.classList.add("eq-playing");
-        headerLabel.textContent = "Playing";
-        pillEq.classList.add("eq-playing");
-        pillStatus.textContent = "Now Playing";
-        vinylDisc.classList.add("vinyl-spin");
-      } else {
-        headerEq.classList.remove("eq-playing");
-        headerLabel.textContent = "Play Song";
-        pillEq.classList.remove("eq-playing");
-        pillStatus.textContent = "Tap to Play Song";
-        vinylDisc.classList.remove("vinyl-spin");
-      }
-    }
 
     function startFallbackMelody() {
       stopFallbackMelody();
@@ -807,7 +785,7 @@
 
       triggerNote();
       fallbackTimer = setInterval(triggerNote, 680);
-      syncAudioUI(true);
+      isSongPlaying = true;
     }
 
     function stopFallbackMelody() {
@@ -818,7 +796,7 @@
       }
     }
 
-    function playBackgroundSong(isAutoUnlock = false) {
+    function playBackgroundSong(isAutoAttempt = false) {
       const audioEl = document.getElementById("bg-music");
       if (!audioEl) return;
 
@@ -830,7 +808,8 @@
         playPromise
           .then(() => {
             stopFallbackMelody();
-            syncAudioUI(true);
+            isSongPlaying = true;
+            awaitingInitialGesture = false;
             let vol = 0.05;
             fadeInterval = setInterval(() => {
               vol = Math.min(0.85, vol + 0.08);
@@ -839,10 +818,12 @@
             }, 90);
           })
           .catch(() => {
-            if (!isAutoUnlock) {
-              startFallbackMelody();
+            if (isAutoAttempt) {
+              // Browser blocked unmuted autoplay until first touch/click
+              awaitingInitialGesture = true;
+              isSongPlaying = false;
             } else {
-              syncAudioUI(false);
+              startFallbackMelody();
             }
           });
       }
@@ -855,11 +836,10 @@
       if (audioEl) {
         audioEl.pause();
       }
-      syncAudioUI(false);
+      isSongPlaying = false;
     }
 
     function toggleBackgroundSong() {
-      firstInteractionHandled = true;
       if (isSongPlaying) {
         pauseBackgroundSong();
       } else {
@@ -877,26 +857,47 @@
       }
     }
 
-    function setupFirstInteractionAutoplay() {
-      const unlockHandler = (e) => {
-        if (firstInteractionHandled) return;
-        firstInteractionHandled = true;
+    function setupTouchAudioToggle() {
+      let lastTouchTime = 0;
+
+      const handlePageTap = (e) => {
+        // Ignore interactive action links/buttons so Save the Date / Map / Blessings don't pause music
         if (
-          e &&
           e.target &&
-          (e.target.closest("#floating-music-pill") ||
-            e.target.closest("#header-audio-btn") ||
-            e.target.closest("#monogram-seal-btn"))
+          (e.target.closest("#download-ics-btn") ||
+            e.target.closest("#venue-map-link") ||
+            e.target.closest("#shower-blessings-btn"))
         ) {
+          if (awaitingInitialGesture) {
+            awaitingInitialGesture = false;
+            playBackgroundSong(false);
+          }
           return;
         }
-        playBackgroundSong(true);
+
+        if (awaitingInitialGesture) {
+          awaitingInitialGesture = false;
+          playBackgroundSong(false);
+          return;
+        }
+
+        toggleBackgroundSong();
       };
 
-      document.addEventListener("click", unlockHandler, { once: true });
-      document.addEventListener("touchstart", unlockHandler, { once: true, passive: true });
-      document.addEventListener("keydown", unlockHandler, { once: true });
-      window.addEventListener("scroll", unlockHandler, { once: true, passive: true });
+      document.addEventListener(
+        "touchend",
+        (e) => {
+          lastTouchTime = Date.now();
+          handlePageTap(e);
+        },
+        { passive: true }
+      );
+
+      document.addEventListener("click", (e) => {
+        // Prevent double-toggle from synthetic click right after touchend on mobile
+        if (Date.now() - lastTouchTime < 500) return;
+        handlePageTap(e);
+      });
     }
 
     /**
@@ -955,7 +956,7 @@
       setAudioSource(currentConfig.audioSrc, true);
       initFloatingParticles();
       renderPageContent();
-      setupFirstInteractionAutoplay();
+      setupTouchAudioToggle();
 
       countdownInterval = setInterval(updateCountdown, 1000);
 
@@ -963,16 +964,12 @@
       setTimeout(() => triggerBlessingShower(false), 1200);
       setInterval(() => triggerBlessingShower(false), 15000);
 
-      document.getElementById("header-audio-btn").addEventListener("click", toggleBackgroundSong);
-      document.getElementById("floating-music-pill").addEventListener("click", toggleBackgroundSong);
       document.getElementById("download-ics-btn").addEventListener("click", downloadCalendarICS);
       document.getElementById("shower-blessings-btn").addEventListener("click", () => triggerBlessingShower(true));
 
       const sealBtn = document.getElementById("monogram-seal-btn");
       if (sealBtn) {
         sealBtn.addEventListener("click", () => {
-          firstInteractionHandled = true;
-          if (!isSongPlaying) playBackgroundSong(false);
           triggerBlessingShower(true);
         });
       }
