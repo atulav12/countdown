@@ -886,4 +886,17 @@
       setupFirstInteractionAutoplay();
 
       countdownInterval = setInterval(updateCountdown, 1000);
-// ... existing code ... -->
+
+      // Music button listeners
+      document.getElementById("header-audio-btn").addEventListener("click", toggleBackgroundSong);
+      document.getElementById("floating-music-pill").addEventListener("click", toggleBackgroundSong);
+
+      // Save the Date (.ics) & Share Invite listeners
+      document.getElementById("download-ics-btn").addEventListener("click", downloadCalendarICS);
+      document.getElementById("copy-share-btn").addEventListener("click", () => {
+        copyTextToClipboard(buildShareableURL(currentConfig), "Invitation link copied");
+      });
+    });
+  </script>
+</body>
+</html>
