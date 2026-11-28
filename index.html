@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>atul-shweta-engagement</title>
+  <title>Atul &amp; Shweta — Engagement Countdown</title>
 
-  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Montserrat (Refined Sans) -->
+  <!-- Google Fonts: Cormorant Garamond, Montserrat & Noto Serif Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,6 +22,7 @@
             champagne: '#C5A059',
             'champagne-light': '#DFC48C',
             'champagne-dark': '#9E7B38',
+            marigold: '#E69D35',
             charcoal: '#2C2926',
             'charcoal-muted': '#635D57',
             sage: '#8C9A86',
@@ -30,10 +31,10 @@
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+            devanagari: ['"Noto Serif Devanagari"', 'serif'],
           },
           boxShadow: {
-            'stationery': '0 25px 60px -15px rgba(44, 41, 38, 0.08), 0 4px 20px -2px rgba(197, 160, 89, 0.08)',
-            'inner-gold': 'inset 0 0 0 1px rgba(197, 160, 89, 0.35)',
+            'stationery': '0 25px 60px -15px rgba(44, 41, 38, 0.09), 0 4px 20px -2px rgba(197, 160, 89, 0.12)',
           }
         }
       }
@@ -41,7 +42,6 @@
   </script>
 
   <style>
-    /* Custom subtle animations & organic paper grain texture */
     body {
       background-color: #FAF7F2;
       color: #2C2926;
@@ -49,10 +49,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fine cotton paper texture overlay using pure CSS SVG data URI */
+    /* Fine cotton paper texture overlay */
     .paper-texture {
-      background-image: radial-gradient(rgba(197, 160, 89, 0.06) 1px, transparent 0),
-                        radial-gradient(rgba(140, 154, 134, 0.05) 1px, transparent 0);
+      background-image: radial-gradient(rgba(197, 160, 89, 0.07) 1px, transparent 0),
+                        radial-gradient(rgba(230, 157, 53, 0.05) 1px, transparent 0);
       background-size: 36px 36px;
       background-position: 0 0, 18px 18px;
     }
@@ -95,15 +95,14 @@
       animation: digitPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Gentle botanical sway */
-    @keyframes botanicalSway {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.8deg); }
+    /* Gentle toran garland sway */
+    @keyframes toranSway {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(2.5px); }
     }
 
-    .botanical-sway {
-      transform-origin: bottom center;
-      animation: botanicalSway 8s ease-in-out infinite;
+    .toran-sway {
+      animation: toranSway 6s ease-in-out infinite;
     }
 
     /* Celebratory gold shimmer text */
@@ -150,41 +149,31 @@
       animation: spinSlow 8s linear infinite;
     }
 
-    /* Wax-Seal Envelope Overlay Animations */
-    #envelope-overlay {
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #envelope-overlay.envelope-opened {
-      opacity: 0;
-      transform: scale(1.04);
-      pointer-events: none;
-    }
-
+    /* Interactive Monogram Wax Seal Glow */
     @keyframes sealPulse {
       0%, 100% {
-        box-shadow: 0 10px 30px rgba(158, 123, 56, 0.35), 0 0 0 0 rgba(197, 160, 89, 0.4);
+        box-shadow: 0 8px 22px rgba(158, 123, 56, 0.28), 0 0 0 0 rgba(197, 160, 89, 0.35);
       }
       50% {
-        box-shadow: 0 14px 36px rgba(158, 123, 56, 0.45), 0 0 0 12px rgba(197, 160, 89, 0);
+        box-shadow: 0 10px 26px rgba(158, 123, 56, 0.38), 0 0 0 8px rgba(197, 160, 89, 0);
       }
     }
 
-    .wax-seal-btn {
-      animation: sealPulse 2.8s ease-in-out infinite;
+    .wax-seal-pulse {
+      animation: sealPulse 3s ease-in-out infinite;
     }
 
-    /* Falling Rose Petal & Champagne Confetti Animation */
+    /* Falling Marigold, Rose Petal & Gold Sparkle Animation */
     @keyframes petalFall {
       0% {
         transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
         opacity: 0;
       }
       12% {
-        opacity: 0.92;
+        opacity: 0.94;
       }
       85% {
-        opacity: 0.85;
+        opacity: 0.88;
       }
       100% {
         transform: translate3d(var(--drift, 40px), 108vh, 0) rotate(var(--rot, 360deg)) scale(1);
@@ -200,7 +189,6 @@
       animation: petalFall var(--fall-dur, 4.5s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -215,72 +203,18 @@
 </head>
 <body class="paper-texture min-h-screen flex flex-col justify-between relative selection:bg-champagne/20 selection:text-charcoal">
 
-  <!-- Interactive Monogram Wax-Seal Envelope Reveal Overlay -->
-  <div
-    id="envelope-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Open Engagement Invitation"
-    class="fixed inset-0 z-50 bg-[#F6F1E7] paper-texture flex flex-col items-center justify-center px-6 text-center select-none"
-  >
-    <!-- Decorative Outer Stationery Border -->
-    <div class="pointer-events-none absolute inset-4 sm:inset-8 rounded-2xl border border-champagne/35"></div>
-    <div class="pointer-events-none absolute inset-6 sm:inset-10 rounded-xl border border-champagne/20"></div>
-
-    <!-- Diagonal Envelope Flap Lines -->
-    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-35" preserveAspectRatio="none" viewBox="0 0 100 100">
-      <line x1="0" y1="0" x2="50" y2="52" stroke="#C5A059" stroke-width="0.22" />
-      <line x1="100" y1="0" x2="50" y2="52" stroke="#C5A059" stroke-width="0.22" />
-      <line x1="0" y1="100" x2="43" y2="46" stroke="#C5A059" stroke-width="0.16" />
-      <line x1="100" y1="100" x2="57" y2="46" stroke="#C5A059" stroke-width="0.16" />
-    </svg>
-
-    <div class="relative z-10 max-w-md mx-auto flex flex-col items-center">
-      <p class="font-sans text-[10px] sm:text-xs uppercase tracking-[0.32em] text-charcoal-muted mb-3">
-        A Celebration of Love
-      </p>
-      <h2 class="font-serif text-3xl sm:text-5xl text-charcoal font-normal mb-2">
-        Atul <span class="italic text-champagne">&amp;</span> Shweta
-      </h2>
-      <p class="font-serif italic text-base sm:text-lg text-charcoal-muted mb-8 sm:mb-10">
-        Saturday, December 5, 2026 &bull; Lucknow
-      </p>
-
-      <!-- Embossed Gold Wax Seal Button -->
-      <button
-        id="open-envelope-btn"
-        type="button"
-        aria-label="Tap wax seal to open invitation and play song"
-        class="wax-seal-btn group relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#DFC48C] via-[#C5A059] to-[#9E7B38] p-1.5 flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
-      >
-        <span class="w-full h-full rounded-full border-2 border-[#FAF7F2]/65 bg-gradient-to-tl from-[#9E7B38]/90 via-[#C5A059] to-[#DFC48C] flex flex-col items-center justify-center shadow-inner">
-          <span class="font-serif italic text-2xl sm:text-3xl text-[#FCFBF8] tracking-wider drop-shadow-sm">
-            A <span class="text-lg sm:text-xl">&amp;</span> S
-          </span>
-        </span>
-      </button>
-
-      <p class="font-sans text-[11px] uppercase tracking-[0.26em] text-champagne-dark font-medium mt-7">
-        Tap Seal to Open Invitation
-      </p>
-      <p class="font-sans text-[10px] text-charcoal-muted/80 mt-1.5 tracking-wider">
-        (Includes celebration music)
-      </p>
-    </div>
-  </div>
-
-  <!-- Rose Petals & Gold Confetti Layer -->
+  <!-- Rose Petals, Marigold & Gold Confetti Layer -->
   <div id="petals-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-40" aria-hidden="true"></div>
 
-  <!-- HTML5 Background Celebration Song Player (Place `song.mp3` beside `index.html` on GitHub Pages) -->
-  <audio id="bg-music" loop preload="auto" src="song.mp3"></audio>
+  <!-- HTML5 Background Celebration Song Player (`song.mp3` beside `index.html`) -->
+  <audio id="bg-music" loop autoplay preload="auto" src="song.mp3"></audio>
 
   <!-- Ambient Floating Gold Dust Particles Container -->
   <div id="particles-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
 
   <!-- Soft Top-Left & Bottom-Right Radial Watercolor Washes -->
   <div class="fixed -top-32 -left-32 w-96 h-96 rounded-full bg-blush/20 blur-3xl pointer-events-none z-0" aria-hidden="true"></div>
-  <div class="fixed -bottom-32 -right-32 w-96 h-96 rounded-full bg-sage/15 blur-3xl pointer-events-none z-0" aria-hidden="true"></div>
+  <div class="fixed -bottom-32 -right-32 w-96 h-96 rounded-full bg-marigold/10 blur-3xl pointer-events-none z-0" aria-hidden="true"></div>
 
   <!-- Top Discreet Utility Bar (Celebration Song Toggle) -->
   <header class="relative z-20 w-full max-w-4xl mx-auto px-5 pt-5 sm:pt-7 flex items-center justify-between">
@@ -290,13 +224,12 @@
     </div>
 
     <div class="flex items-center gap-2.5">
-      <!-- Top Header Song Status Pill -->
       <button
         id="header-audio-btn"
         type="button"
         title="Play or Pause Celebration Song"
         aria-label="Play or Pause Celebration Song"
-        class="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-alabaster/80 backdrop-blur-sm border border-champagne/30 text-charcoal-muted hover:text-charcoal hover:border-champagne transition-all duration-300 text-xs font-sans shadow-sm cursor-pointer"
+        class="group flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-alabaster/90 backdrop-blur-sm border border-champagne/35 text-charcoal-muted hover:text-charcoal hover:border-champagne transition-all duration-300 text-xs font-sans shadow-sm cursor-pointer"
       >
         <span id="header-eq" class="flex items-end gap-[2px] h-3.5" aria-hidden="true">
           <span class="eq-bar eq-bar-1"></span>
@@ -308,55 +241,85 @@
     </div>
   </header>
 
-  <!-- Main Luxury Stationery Card -->
+  <!-- Main Royal Indian Luxury Stationery Card -->
   <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
-    <article class="relative w-full max-w-3xl bg-[#FCFBF8]/95 backdrop-blur-md rounded-2xl shadow-stationery border border-champagne/30 p-6 sm:p-12 md:p-16 text-center overflow-hidden">
+    <article class="relative w-full max-w-3xl bg-[#FCFBF8]/95 backdrop-blur-md rounded-2xl shadow-stationery border border-champagne/35 p-6 sm:p-12 md:p-16 text-center overflow-hidden">
 
       <!-- Inner Hairline Gold Stationery Frame -->
-      <div class="pointer-events-none absolute inset-3 sm:inset-5 rounded-xl border border-champagne/25"></div>
+      <div class="pointer-events-none absolute inset-3 sm:inset-5 rounded-xl border border-champagne/30"></div>
 
-      <!-- Top Left Botanical Line-Art Flourish (Inline SVG) -->
-      <svg class="botanical-sway pointer-events-none absolute -top-2 -left-2 w-28 h-28 sm:w-40 sm:h-40 text-sage/35" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1">
-        <path d="M15,15 C55,40 85,85 110,145" stroke-linecap="round" />
-        <path d="M45,38 C65,22 88,24 95,36 C80,48 58,47 45,38 Z" />
-        <path d="M35,55 C20,75 24,96 36,102 C48,86 45,66 35,55 Z" />
-        <path d="M72,72 C95,58 118,62 124,75 C106,86 85,83 72,72 Z" />
-        <path d="M62,92 C45,112 48,135 61,142 C74,125 72,104 62,92 Z" />
-        <path d="M94,112 C115,102 135,107 140,118 C124,127 106,123 94,112 Z" />
-        <circle cx="116" cy="154" r="2.2" fill="#C5A059" stroke="none" />
-        <circle cx="128" cy="142" r="1.6" fill="#C5A059" stroke="none" />
+      <!-- Royal Awadhi Scalloped Arch (Mehrab) Watermark Frame honoring Lucknow -->
+      <svg class="pointer-events-none absolute inset-4 sm:inset-7 w-[calc(100%-2rem)] sm:w-[calc(100%-3.5rem)] h-[calc(100%-2rem)] sm:h-[calc(100%-3.5rem)] text-champagne/25" viewBox="0 0 600 820" preserveAspectRatio="none" fill="none">
+        <path d="M18 805 V145 Q18 85 85 72 Q145 60 190 38 Q255 8 300 4 Q345 8 410 38 Q455 60 515 72 Q582 85 582 145 V805 Z" stroke="currentColor" stroke-width="1.3" />
+        <path d="M26 797 V150 Q26 95 90 82 Q150 70 195 48 Q258 18 300 14 Q342 18 405 48 Q450 70 510 82 Q574 95 574 150 V797 Z" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 3" />
       </svg>
 
-      <!-- Bottom Right Botanical Line-Art Flourish (Inline SVG) -->
-      <svg class="botanical-sway pointer-events-none absolute -bottom-2 -right-2 w-28 h-28 sm:w-40 sm:h-40 text-sage/35 rotate-180" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1">
-        <path d="M15,15 C55,40 85,85 110,145" stroke-linecap="round" />
-        <path d="M45,38 C65,22 88,24 95,36 C80,48 58,47 45,38 Z" />
-        <path d="M35,55 C20,75 24,96 36,102 C48,86 45,66 35,55 Z" />
-        <path d="M72,72 C95,58 118,62 124,75 C106,86 85,83 72,72 Z" />
-        <path d="M62,92 C45,112 48,135 61,142 C74,125 72,104 62,92 Z" />
-        <path d="M94,112 C115,102 135,107 140,118 C124,127 106,123 94,112 Z" />
-        <circle cx="116" cy="154" r="2.2" fill="#C5A059" stroke="none" />
-        <circle cx="128" cy="142" r="1.6" fill="#C5A059" stroke="none" />
+      <!-- Marigold (Genda Phool) & Jasmine (Mogra) Garland Toran along Top Border -->
+      <svg class="toran-sway pointer-events-none absolute top-2.5 sm:top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-2xl h-12 sm:h-14" viewBox="0 0 640 60" fill="none">
+        <!-- Left & Right Draped Jasmine Swags -->
+        <path d="M20 6 Q170 42 320 12" stroke="#8C9A86" stroke-width="1.1" stroke-opacity="0.45" />
+        <path d="M320 12 Q470 42 620 6" stroke="#8C9A86" stroke-width="1.1" stroke-opacity="0.45" />
+        <!-- Jasmine (Mogra) White-Ivory Buds -->
+        <circle cx="75" cy="18" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="125" cy="24" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="225" cy="22" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="275" cy="17" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="365" cy="17" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="415" cy="22" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="515" cy="24" r="3.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <circle cx="565" cy="18" r="3.2" fill="#FAF7F2" stroke="#C5A059" stroke-width="0.8" />
+        <!-- Golden-Orange Marigold (Genda) Blossoms -->
+        <g transform="translate(175, 25)">
+          <circle r="7.5" fill="#E69D35" fill-opacity="0.24" />
+          <circle r="5" fill="#E69D35" fill-opacity="0.58" />
+          <circle r="2.2" fill="#C5A059" />
+          <line x1="0" y1="7.5" x2="0" y2="18" stroke="#C5A059" stroke-width="0.8" />
+          <circle cx="0" cy="20" r="2.2" fill="#E69D35" fill-opacity="0.7" />
+        </g>
+        <g transform="translate(465, 25)">
+          <circle r="7.5" fill="#E69D35" fill-opacity="0.24" />
+          <circle r="5" fill="#E69D35" fill-opacity="0.58" />
+          <circle r="2.2" fill="#C5A059" />
+          <line x1="0" y1="7.5" x2="0" y2="18" stroke="#C5A059" stroke-width="0.8" />
+          <circle cx="0" cy="20" r="2.2" fill="#E69D35" fill-opacity="0.7" />
+        </g>
+        <!-- Center Sacred Lotus Drop -->
+        <g transform="translate(320, 14)">
+          <circle r="6" fill="#C5A059" fill-opacity="0.22" />
+          <circle r="3.2" fill="#C5A059" />
+          <line x1="0" y1="6" x2="0" y2="16" stroke="#C5A059" stroke-width="0.9" />
+          <circle cx="0" cy="18" r="2.5" fill="#E69D35" fill-opacity="0.75" />
+        </g>
       </svg>
 
       <!-- Card Content -->
-      <div class="relative z-10 flex flex-col items-center">
+      <div class="relative z-10 flex flex-col items-center pt-5 sm:pt-6">
 
-        <!-- Interlocking Rings Emblem -->
-        <div class="mb-4 sm:mb-6 text-champagne">
-          <svg class="w-12 h-8 sm:w-14 sm:h-9 mx-auto" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.3">
-            <circle cx="24" cy="22" r="12" />
-            <circle cx="40" cy="22" r="12" />
-            <!-- Subtle diamond sparkle above right ring -->
-            <path d="M40 5 L42 8 L40 10 L38 8 Z" fill="#C5A059" stroke="none" />
-            <line x1="40" y1="1.5" x2="40" y2="3.5" stroke-linecap="round" />
-            <line x1="35" y1="4.5" x2="36.5" y2="5.8" stroke-linecap="round" />
-            <line x1="45" y1="4.5" x2="43.5" y2="5.8" stroke-linecap="round" />
+        <!-- Auspicious Sacred Kalash Emblem & Invocation -->
+        <div class="mb-3 sm:mb-4 flex flex-col items-center">
+          <svg class="w-12 h-12 sm:w-14 sm:h-14 text-champagne mb-1.5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
+            <!-- Coconut (Nariyal) -->
+            <ellipse cx="32" cy="23" rx="6.5" ry="7.5" fill="#DFC48C" fill-opacity="0.22" />
+            <!-- Five Mango Leaves (Aam Pallav) -->
+            <path d="M25 27 C17 21 13 23 15 28 C18 31 23 30 25 27 Z" fill="#8C9A86" fill-opacity="0.25" />
+            <path d="M39 27 C47 21 51 23 49 28 C46 31 41 30 39 27 Z" fill="#8C9A86" fill-opacity="0.25" />
+            <path d="M26 23 C20 14 23 10 27 14 C29 17 28 21 26 23 Z" fill="#8C9A86" fill-opacity="0.25" />
+            <path d="M38 23 C44 14 41 10 37 14 C35 17 36 21 38 23 Z" fill="#8C9A86" fill-opacity="0.25" />
+            <!-- Sacred Kalash Pot -->
+            <path d="M24 30 H40 L37.5 34 C43 37.5 44.5 45.5 40 51.5 C37.5 54.5 26.5 54.5 24 51.5 C19.5 45.5 21 37.5 26.5 34 Z" fill="#C5A059" fill-opacity="0.12" />
+            <!-- Auspicious Swastik Dot Accent on Kalash -->
+            <circle cx="32" cy="43" r="1.8" fill="#C5A059" stroke="none" />
+            <path d="M28 43 H36 M32 39 V47" stroke-width="0.9" stroke-linecap="round" />
+            <!-- Base Pedestal -->
+            <path d="M25 54.5 H39" stroke-linecap="round" />
           </svg>
+          <p class="font-devanagari text-xs sm:text-sm tracking-[0.18em] text-champagne-dark font-medium">
+            ॥ श्री गणेशाय नमः ॥
+          </p>
         </div>
 
         <!-- Subtitle -->
-        <p id="display-subtitle" class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-charcoal-muted mb-3 sm:mb-4">
+        <p id="display-subtitle" class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-charcoal-muted mb-2.5 sm:mb-3">
           Together with their families
         </p>
 
@@ -366,40 +329,46 @@
         </h1>
 
         <!-- Invitation Line -->
-        <p class="font-serif italic text-lg sm:text-2xl text-charcoal-muted max-w-md mx-auto mb-7 sm:mb-9">
+        <p class="font-serif italic text-lg sm:text-2xl text-charcoal-muted max-w-md mx-auto mb-6 sm:mb-8">
           joyfully invite you to count down the moments until our engagement celebration
         </p>
 
-        <!-- Fine Gold Divider -->
-        <div class="flex items-center justify-center gap-3 w-full max-w-xs mx-auto mb-8 sm:mb-10">
-          <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-champagne/50"></span>
-          <span class="w-1.5 h-1.5 rotate-45 border border-champagne"></span>
-          <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-champagne/50"></span>
+        <!-- Royal Lotus & Gold Divider -->
+        <div class="flex items-center justify-center gap-3 w-full max-w-xs mx-auto mb-7 sm:mb-9">
+          <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-champagne/60"></span>
+          <svg class="w-6 h-4 text-champagne" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M18 3 C15 9 15 14 18 18 C21 14 21 9 18 3 Z" fill="#C5A059" fill-opacity="0.2" />
+            <path d="M18 18 C12 16 9 11 11 7 C14 9 16 13 18 18 Z" />
+            <path d="M18 18 C24 16 27 11 25 7 C22 9 20 13 18 18 Z" />
+            <path d="M18 18 C10 18 5 15 5 12 C9 12 13 14 18 18 Z" />
+            <path d="M18 18 C26 18 31 15 31 12 C27 12 23 14 18 18 Z" />
+          </svg>
+          <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-champagne/60"></span>
         </div>
 
         <!-- LIVE COUNTDOWN TIMER -->
-        <section aria-label="Engagement Countdown Timer" class="w-full max-w-xl mx-auto mb-9 sm:mb-11">
+        <section aria-label="Engagement Countdown Timer" class="w-full max-w-xl mx-auto mb-8 sm:mb-10">
           <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-5">
             <!-- Days -->
-            <div class="bg-alabaster/90 rounded-xl border border-champagne/25 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
+            <div class="bg-alabaster/90 rounded-xl border border-champagne/30 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
               <span id="cd-days" class="font-serif text-3xl sm:text-5xl md:text-[54px] font-medium text-charcoal leading-none tabular-nums">00</span>
               <span class="font-sans text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-charcoal-muted mt-2">Days</span>
             </div>
 
             <!-- Hours -->
-            <div class="bg-alabaster/90 rounded-xl border border-champagne/25 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
+            <div class="bg-alabaster/90 rounded-xl border border-champagne/30 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
               <span id="cd-hours" class="font-serif text-3xl sm:text-5xl md:text-[54px] font-medium text-charcoal leading-none tabular-nums">00</span>
               <span class="font-sans text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-charcoal-muted mt-2">Hours</span>
             </div>
 
             <!-- Minutes -->
-            <div class="bg-alabaster/90 rounded-xl border border-champagne/25 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
+            <div class="bg-alabaster/90 rounded-xl border border-champagne/30 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
               <span id="cd-minutes" class="font-serif text-3xl sm:text-5xl md:text-[54px] font-medium text-charcoal leading-none tabular-nums">00</span>
               <span class="font-sans text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-charcoal-muted mt-2">Minutes</span>
             </div>
 
             <!-- Seconds -->
-            <div class="bg-alabaster/90 rounded-xl border border-champagne/25 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
+            <div class="bg-alabaster/90 rounded-xl border border-champagne/30 py-3.5 px-2 sm:py-5 sm:px-4 shadow-sm flex flex-col items-center justify-center">
               <span id="cd-seconds" class="font-serif text-3xl sm:text-5xl md:text-[54px] font-medium text-champagne-dark leading-none tabular-nums">00</span>
               <span class="font-sans text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-charcoal-muted mt-2">Seconds</span>
             </div>
@@ -408,7 +377,7 @@
           <!-- Celebratory Banner (Revealed when timer reaches 0) -->
           <div id="celebration-banner" class="hidden py-6 px-4 rounded-xl bg-parchment/70 border border-champagne/40">
             <p class="font-serif italic text-3xl sm:text-4xl gold-shimmer font-semibold mb-1">
-              Today We Say Forever!
+              शुभ विवाह आरंभ — Today We Celebrate!
             </p>
             <p class="font-sans text-xs uppercase tracking-[0.2em] text-charcoal-muted">
               The engagement celebration has begun
@@ -417,11 +386,11 @@
         </section>
 
         <!-- EVENT DETAILS SECTION (Date, Time, Venue) -->
-        <section aria-label="Event Details" class="w-full max-w-lg mx-auto mb-8 sm:mb-10">
+        <section aria-label="Event Details" class="w-full max-w-lg mx-auto mb-7 sm:mb-9">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 border-y border-champagne/25 py-5 sm:py-6 px-2">
             <!-- Date & Time -->
             <div class="flex flex-col items-center justify-center sm:border-r sm:border-champagne/20 sm:pr-4">
-              <span class="font-sans text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-medium mb-1.5">When</span>
+              <span class="font-sans text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-medium mb-1.5">Shubh Muhurat</span>
               <p id="display-date" class="font-serif text-xl sm:text-2xl text-charcoal font-medium">
                 Saturday, December 5, 2026
               </p>
@@ -432,7 +401,7 @@
 
             <!-- Venue / Location -->
             <div class="flex flex-col items-center justify-center sm:pl-2">
-              <span class="font-sans text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-medium mb-1.5">Where</span>
+              <span class="font-sans text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-medium mb-1.5">Venue</span>
               <p id="display-venue" class="font-serif text-xl sm:text-2xl text-charcoal font-medium">
                 Hotel Bandhan
               </p>
@@ -457,74 +426,66 @@
           </div>
         </section>
 
-        <!-- ROMANTIC QUOTE / PERSONAL NOTE -->
-        <blockquote class="max-w-md mx-auto mb-8 sm:mb-10 px-2">
+        <!-- TRADITIONAL SANSKRIT BLESSING VERSE (Shubh Aashirwad) -->
+        <blockquote class="max-w-md mx-auto mb-7 sm:mb-9 px-2">
+          <p class="font-devanagari text-sm sm:text-base text-champagne-dark mb-1.5 tracking-wide">
+            “यदा ते हृदयम् मम, तदा ते हृदयम् मम”
+          </p>
           <p id="display-note" class="font-serif italic text-lg sm:text-xl text-charcoal/90 leading-relaxed">
-            “In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.”
+            “May my heart be yours, and may your heart be mine — united in love, grace, and lifelong togetherness.”
           </p>
           <footer id="display-quote-author" class="font-sans text-[10px] uppercase tracking-[0.22em] text-charcoal-muted mt-2">
-            — Maya Angelou
+            — Shubh Aashirwad
           </footer>
         </blockquote>
 
-        <!-- ACTION BUTTONS: Save the Date, Shower Blessings, WhatsApp RSVP & Share Link -->
-        <div class="flex flex-col items-center justify-center gap-3 w-full max-w-lg mx-auto">
-          <!-- Primary Row: Save the Date & Shower Blessings -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
-            <button
-              id="download-ics-btn"
-              type="button"
-              class="w-full sm:flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-charcoal text-alabaster hover:bg-champagne-dark transition-all duration-300 font-sans text-xs uppercase tracking-[0.2em] shadow-md hover:shadow-lg cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-champagne-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-              <span>Save the Date</span>
-            </button>
+        <!-- CLEAN TWO-BUTTON ACTION BAR: Save the Date & Send Blessings -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md mx-auto mb-8 sm:mb-9">
+          <button
+            id="download-ics-btn"
+            type="button"
+            class="w-full sm:flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-charcoal text-alabaster hover:bg-champagne-dark transition-all duration-300 font-sans text-xs uppercase tracking-[0.2em] shadow-md hover:shadow-lg cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-champagne-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Save the Date</span>
+          </button>
 
-            <button
-              id="shower-blessings-btn"
-              type="button"
-              class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#DFC48C]/35 via-[#C5A059]/25 to-[#DFC5BE]/40 border border-champagne/60 text-charcoal hover:border-champagne hover:shadow-md transition-all duration-300 font-sans text-xs uppercase tracking-[0.18em] cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-champagne-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-              <span>Send Blessings</span>
-            </button>
-          </div>
+          <button
+            id="shower-blessings-btn"
+            type="button"
+            class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#DFC48C]/40 via-[#E69D35]/20 to-[#DFC5BE]/45 border border-champagne/65 text-charcoal hover:border-champagne hover:shadow-md transition-all duration-300 font-sans text-xs uppercase tracking-[0.18em] cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-champagne-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span>Send Blessings</span>
+          </button>
+        </div>
 
-          <!-- Secondary Row: WhatsApp RSVP & Share Invite -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
-            <a
-              id="whatsapp-rsvp-btn"
-              href="https://wa.me/?text=Hi%20Atul%20%26%20Shweta!%20Warmest%20congratulations%20on%20your%20engagement!%20Excited%20to%20join%20the%20celebration%20on%20December%205%2C%202026%20at%20Hotel%20Bandhan%2C%20Lucknow."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-alabaster border border-sage/60 text-charcoal hover:bg-sage/15 transition-all duration-300 font-sans text-[11px] uppercase tracking-[0.18em]"
-            >
-              <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-              </svg>
-              <span>RSVP via WhatsApp</span>
-            </a>
-
-            <button
-              id="copy-share-btn"
-              type="button"
-              class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-transparent border border-champagne/45 text-charcoal-muted hover:text-charcoal hover:bg-champagne/10 transition-all duration-300 font-sans text-[11px] uppercase tracking-[0.18em] cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5 text-champagne-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                <polyline points="16 6 12 2 8 6" />
-                <line x1="12" y1="2" x2="12" y2="15" />
-              </svg>
-              <span id="copy-share-label">Share Invite</span>
-            </button>
-          </div>
+        <!-- FAMILY HOST SIGNATURE & INTERACTIVE GOLD WAX SEAL -->
+        <div class="pt-5 border-t border-champagne/20 w-full max-w-sm mx-auto flex flex-col items-center">
+          <button
+            id="monogram-seal-btn"
+            type="button"
+            title="Tap Monogram Seal for Blessings & Music"
+            aria-label="Tap Monogram Seal for Blessings and Music"
+            class="wax-seal-pulse mb-3 w-12 h-12 rounded-full bg-gradient-to-br from-[#DFC48C] via-[#C5A059] to-[#9E7B38] p-0.5 flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+          >
+            <span class="w-full h-full rounded-full border border-[#FAF7F2]/65 flex items-center justify-center">
+              <span class="font-serif italic text-sm text-[#FCFBF8] tracking-wider">A&amp;S</span>
+            </span>
+          </button>
+          <p class="font-sans text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-medium">
+            With Warm Regards &amp; Love
+          </p>
+          <p class="font-serif italic text-base sm:text-lg text-charcoal-muted mt-0.5">
+            The Families of Atul &amp; Shweta
+          </p>
         </div>
 
       </div>
@@ -534,7 +495,7 @@
   <!-- Minimal Editorial Footer -->
   <footer class="relative z-10 pb-20 sm:pb-8 pt-2 text-center px-4">
     <p class="font-sans text-[10px] uppercase tracking-[0.25em] text-charcoal-muted/80">
-      We cannot wait to celebrate with you
+      We seek your presence &amp; blessings on this auspicious occasion
     </p>
   </footer>
 
@@ -546,14 +507,12 @@
       aria-label="Toggle Celebration Song"
       class="group flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-[#FCFBF8]/95 backdrop-blur-md border border-champagne/45 shadow-stationery hover:border-champagne transition-all duration-300 cursor-pointer"
     >
-      <!-- Mini Vinyl Record Icon -->
       <span id="vinyl-disc" class="w-8 h-8 rounded-full bg-charcoal border border-champagne/60 flex items-center justify-center shrink-0 shadow-inner">
         <span class="w-3 h-3 rounded-full bg-champagne flex items-center justify-center">
           <span class="w-1 h-1 rounded-full bg-alabaster"></span>
         </span>
       </span>
 
-      <!-- Track Info & Prompt -->
       <span class="flex flex-col items-start text-left max-w-[175px] sm:max-w-[210px]">
         <span id="pill-status-text" class="font-sans text-[9px] uppercase tracking-[0.2em] text-champagne-dark font-medium">
           Tap to Play Song
@@ -563,7 +522,6 @@
         </span>
       </span>
 
-      <!-- Animated Equalizer Bars -->
       <span id="pill-eq" class="flex items-end gap-[2.5px] h-3.5 pl-1" aria-hidden="true">
         <span class="eq-bar eq-bar-1"></span>
         <span class="eq-bar eq-bar-2"></span>
@@ -573,7 +531,7 @@
     </button>
   </div>
 
-  <!-- Toast Notification Banner (Replaces alert) -->
+  <!-- Toast Notification Banner -->
   <div
     id="toast-banner"
     role="status"
@@ -581,7 +539,7 @@
     class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
   >
     <div class="px-5 py-2.5 rounded-full bg-charcoal text-alabaster border border-champagne/40 shadow-xl font-sans text-xs tracking-wider flex items-center gap-2">
-      <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-marigold"></span>
       <span id="toast-message">Saved to calendar</span>
     </div>
   </div>
@@ -589,7 +547,6 @@
   <script>
     /**
      * DEFAULT CONFIGURATION FOR ATUL & SHWETA'S ENGAGEMENT
-     * Edit these values directly before pushing to GitHub Pages.
      */
     const DEFAULT_CONFIG = {
       names: "Atul & Shweta",
@@ -600,17 +557,14 @@
       city: "Lucknow",
       audioSrc: "song.mp3",
       songTitle: "Shagna Di Shab Aayi Re",
-      note: "“In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.”",
-      quoteAuthor: "Maya Angelou"
+      note: "“May my heart be yours, and may your heart be mine — united in love, grace, and lifelong togetherness.”",
+      quoteAuthor: "Shubh Aashirwad"
     };
 
     let currentConfig = { ...DEFAULT_CONFIG };
     let countdownInterval = null;
     let toastTimeout = null;
 
-    /**
-     * Parse optional URL query parameters so guests can open personalized links
-     */
     function loadConfigFromURL() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -629,21 +583,6 @@
       }
     }
 
-    /**
-     * Build a clean shareable URL preserving active config
-     */
-    function buildShareableURL(cfg) {
-      const url = new URL(window.location.href.split("?")[0]);
-      if (cfg.names !== DEFAULT_CONFIG.names) url.searchParams.set("names", cfg.names);
-      if (cfg.eventDateISO !== DEFAULT_CONFIG.eventDateISO) url.searchParams.set("date", cfg.eventDateISO);
-      if (cfg.venue !== DEFAULT_CONFIG.venue) url.searchParams.set("venue", cfg.venue);
-      if (cfg.city !== DEFAULT_CONFIG.city) url.searchParams.set("city", cfg.city);
-      return url.toString();
-    }
-
-    /**
-     * Format the couple names with an italic gold ampersand
-     */
     function formatCoupleHeading(rawNames) {
       const escaped = rawNames
         .replace(/&/g, "&amp;")
@@ -658,9 +597,6 @@
       return escaped;
     }
 
-    /**
-     * Render all configuration fields onto the stationery card
-     */
     function renderPageContent() {
       document.title = `${currentConfig.names} — Engagement Countdown`;
       document.getElementById("display-subtitle").textContent = currentConfig.subtitle;
@@ -670,19 +606,10 @@
       document.getElementById("display-time").textContent = currentConfig.timeDisplay;
       document.getElementById("pill-song-title").textContent = currentConfig.songTitle || "Shagna Di Shab Aayi Re";
 
-      // Update dynamic Google Maps link & WhatsApp RSVP message
       const mapQuery = encodeURIComponent(`${currentConfig.venue}, ${currentConfig.city}`);
       const mapLinkEl = document.getElementById("venue-map-link");
       if (mapLinkEl) {
         mapLinkEl.href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-      }
-
-      const rsvpText = encodeURIComponent(
-        `Hi ${currentConfig.names}! Warmest congratulations on your engagement! Excited to join the celebration on December 5, 2026 at ${currentConfig.venue}, ${currentConfig.city}.`
-      );
-      const whatsappBtn = document.getElementById("whatsapp-rsvp-btn");
-      if (whatsappBtn) {
-        whatsappBtn.href = `https://wa.me/?text=${rsvpText}`;
       }
 
       const formattedNote = currentConfig.note.startsWith("“")
@@ -712,9 +639,6 @@
       updateCountdown();
     }
 
-    /**
-     * Update a countdown digit element with a subtle entrance animation when value changes
-     */
     function setDigitWithAnimation(elementId, newValueStr) {
       const el = document.getElementById(elementId);
       if (!el || el.textContent === newValueStr) return;
@@ -724,9 +648,6 @@
       el.classList.add("digit-animate");
     }
 
-    /**
-     * Core countdown tick logic
-     */
     function updateCountdown() {
       const targetTime = new Date(currentConfig.eventDateISO).getTime();
       const now = Date.now();
@@ -762,9 +683,6 @@
       setDigitWithAnimation("cd-seconds", pad(seconds));
     }
 
-    /**
-     * Show non-intrusive toast message
-     */
     function showToast(message) {
       const banner = document.getElementById("toast-banner");
       const text = document.getElementById("toast-message");
@@ -780,28 +698,6 @@
       }, 2800);
     }
 
-    /**
-     * Copy text to clipboard reliably inside iframes or standard browsers
-     */
-    function copyTextToClipboard(text, successMsg) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast(successMsg);
-      } catch (err) {
-        showToast("Unable to copy link");
-      }
-      document.body.removeChild(textarea);
-    }
-
-    /**
-     * Generate and download a standard .ics calendar invite file
-     */
     function downloadCalendarICS() {
       const start = new Date(currentConfig.eventDateISO);
       if (isNaN(start.getTime())) {
@@ -820,7 +716,7 @@
       const icsLines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Engagement Countdown//Luxury Digital Stationery//EN",
+        "PRODID:-//Engagement Countdown//Luxury Indian Stationery//EN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         "BEGIN:VEVENT",
@@ -849,9 +745,6 @@
       showToast("Calendar invite (.ics) downloaded");
     }
 
-    /**
-     * Generate gentle floating gold dust particles in the background
-     */
     function initFloatingParticles() {
       const container = document.getElementById("particles-container");
       const count = 18;
@@ -1009,23 +902,20 @@
       audioEl.src = src;
       audioEl.load();
       if (autoPlayAfterLoad) {
-        playBackgroundSong(false);
+        playBackgroundSong(true);
       }
     }
 
-    /**
-     * Unlock audio gently on the visitor's very first tap/scroll/keypress if the browser blocked immediate autoplay
-     */
     function setupFirstInteractionAutoplay() {
       const unlockHandler = (e) => {
         if (firstInteractionHandled) return;
         firstInteractionHandled = true;
-        // Avoid double-triggering if user clicked the dedicated music buttons directly
         if (
           e &&
           e.target &&
           (e.target.closest("#floating-music-pill") ||
-            e.target.closest("#header-audio-btn"))
+            e.target.closest("#header-audio-btn") ||
+            e.target.closest("#monogram-seal-btn"))
         ) {
           return;
         }
@@ -1039,7 +929,7 @@
     }
 
     /**
-     * Release a romantic shower of rose petals and gold shimmer hearts
+     * Release a festive Indian shower of Marigold blossoms, Rose petals & Gold sparkles
      */
     let blessingCount = 0;
     function triggerBlessingShower() {
@@ -1048,26 +938,28 @@
 
       blessingCount++;
       const messages = [
-        `Your blessings have been showered on ${currentConfig.names}!`,
-        `Thank you for celebrating ${currentConfig.names}'s special day!`,
-        `Sending love & golden wishes to ${currentConfig.names}!`
+        `Shubh Aashirwad! Your blessings have been sent to ${currentConfig.names}!`,
+        `Thank you for showering ${currentConfig.names} with love & marigold wishes!`,
+        `Warmest blessings received for ${currentConfig.names}'s engagement!`
       ];
       showToast(messages[(blessingCount - 1) % messages.length]);
 
       const shapes = [
-        // Rose petal SVG
-        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C7 6 4 11 6 16c1.5 3.8 5.5 5 6 5s4.5-1.2 6-5c2-5-1-10-6-14z" fill="#DFC5BE" opacity="0.9"/></svg>',
-        // Deep blush petal SVG
-        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C7 6 4 11 6 16c1.5 3.8 5.5 5 6 5s4.5-1.2 6-5c2-5-1-10-6-14z" fill="#D4A59A" opacity="0.85"/></svg>',
-        // Gold sparkle diamond SVG
-        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" fill="#C5A059" opacity="0.9"/></svg>'
+        // Golden-Orange Marigold Blossom (Genda Phool)
+        '<svg viewBox="0 0 24 24" class="w-full h-full"><circle cx="12" cy="12" r="9" fill="#E69D35" opacity="0.88"/><circle cx="12" cy="12" r="5.5" fill="#F2B84B" opacity="0.95"/><circle cx="12" cy="12" r="2.2" fill="#9E7B38"/></svg>',
+        // Blush Rose Petal
+        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C7 6 4 11 6 16c1.5 3.8 5.5 5 6 5s4.5-1.2 6-5c2-5-1-10-6-14z" fill="#DFC5BE" opacity="0.92"/></svg>',
+        // Deep Rose Petal
+        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C7 6 4 11 6 16c1.5 3.8 5.5 5 6 5s4.5-1.2 6-5c2-5-1-10-6-14z" fill="#D4A59A" opacity="0.88"/></svg>',
+        // Gold Shimmer Diamond
+        '<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" fill="#C5A059" opacity="0.92"/></svg>'
       ];
 
-      const totalPetals = 34;
+      const totalPetals = 36;
       for (let i = 0; i < totalPetals; i++) {
         const item = document.createElement("div");
         item.className = "blessing-petal";
-        const size = 12 + Math.random() * 14;
+        const size = 13 + Math.random() * 14;
         item.style.width = `${size}px`;
         item.style.height = `${size}px`;
         item.style.left = `${Math.random() * 98}%`;
@@ -1084,64 +976,28 @@
       }
     }
 
-    /**
-     * Handle opening the wax-seal envelope overlay & starting the background song
-     */
-    function openInvitationEnvelope() {
-      const overlay = document.getElementById("envelope-overlay");
-      if (!overlay || overlay.classList.contains("envelope-opened")) return;
-
-      firstInteractionHandled = true;
-      overlay.classList.add("envelope-opened");
-
-      // Reliable user-initiated song playback
-      playBackgroundSong(false);
-
-      // Gentle welcome petal burst
-      setTimeout(() => {
-        triggerBlessingShower();
-      }, 350);
-
-      setTimeout(() => {
-        overlay.style.display = "none";
-      }, 900);
-    }
-
-    // Initialize everything on DOMContentLoaded
     document.addEventListener("DOMContentLoaded", () => {
       loadConfigFromURL();
-      setAudioSource(currentConfig.audioSrc, false);
+      setAudioSource(currentConfig.audioSrc, true);
       initFloatingParticles();
       renderPageContent();
-
-      // Wax-seal envelope open listeners
-      const openBtn = document.getElementById("open-envelope-btn");
-      const envelopeOverlay = document.getElementById("envelope-overlay");
-      if (openBtn) {
-        openBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openInvitationEnvelope();
-        });
-      }
-      if (envelopeOverlay) {
-        envelopeOverlay.addEventListener("click", openInvitationEnvelope);
-      }
-
-      // Fallback unlock on first interaction if needed
       setupFirstInteractionAutoplay();
 
       countdownInterval = setInterval(updateCountdown, 1000);
 
-      // Music button listeners
       document.getElementById("header-audio-btn").addEventListener("click", toggleBackgroundSong);
       document.getElementById("floating-music-pill").addEventListener("click", toggleBackgroundSong);
-
-      // Save the Date (.ics), Shower Blessings & Share Invite listeners
       document.getElementById("download-ics-btn").addEventListener("click", downloadCalendarICS);
       document.getElementById("shower-blessings-btn").addEventListener("click", triggerBlessingShower);
-      document.getElementById("copy-share-btn").addEventListener("click", () => {
-        copyTextToClipboard(buildShareableURL(currentConfig), "Invitation link copied");
-      });
+
+      const sealBtn = document.getElementById("monogram-seal-btn");
+      if (sealBtn) {
+        sealBtn.addEventListener("click", () => {
+          firstInteractionHandled = true;
+          if (!isSongPlaying) playBackgroundSong(false);
+          triggerBlessingShower();
+        });
+      }
     });
   </script>
 </body>
