@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Save the Date — Engagement Celebration</title>
+  <title>atul-shweta-engagement</title>
 
   <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Montserrat (Refined Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -618,6 +618,271 @@
   </div>
 
   <script>
+    /**
+     * DEFAULT CONFIGURATION FOR ATUL & SHWETA'S ENGAGEMENT
+     * Edit these values directly before pushing to GitHub Pages.
+     */
+    const DEFAULT_CONFIG = {
+      names: "Atul & Shweta",
+      subtitle: "Together with their families",
+      eventDateISO: "2026-12-05T19:00:00+05:30",
+      timeDisplay: "7:00 PM Onwards",
+      venue: "Hotel Bandhan",
+      city: "Lucknow",
+      audioSrc: "song.mp3",
+      songTitle: "Shagna Di Shab Aayi Re",
+      note: "“In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.”",
+      quoteAuthor: "Maya Angelou"
+    };
+
+    let currentConfig = { ...DEFAULT_CONFIG };
+    let countdownInterval = null;
+    let toastTimeout = null;
+    let localAudioObjectURL = null;
+
+    /**
+     * Parse optional URL query parameters so guests can open personalized links
+     */
+    function loadConfigFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("names")) currentConfig.names = params.get("names");
+      if (params.get("subtitle")) currentConfig.subtitle = params.get("subtitle");
+      if (params.get("date")) currentConfig.eventDateISO = params.get("date");
+      if (params.get("time")) currentConfig.timeDisplay = params.get("time");
+      if (params.get("venue")) currentConfig.venue = params.get("venue");
+      if (params.get("city")) currentConfig.city = params.get("city");
+      if (params.get("song")) currentConfig.audioSrc = params.get("song");
+      if (params.get("note")) currentConfig.note = params.get("note");
+      if (params.get("author") !== null) currentConfig.quoteAuthor = params.get("author");
+    }
+
+    /**
+     * Build a clean shareable URL reflecting the current configuration
+     */
+    function buildShareableURL(cfg) {
+      const url = new URL(window.location.origin + window.location.pathname);
+      if (cfg.names !== DEFAULT_CONFIG.names) url.searchParams.set("names", cfg.names);
+      if (cfg.eventDateISO !== DEFAULT_CONFIG.eventDateISO) url.searchParams.set("date", cfg.eventDateISO);
+      if (cfg.timeDisplay !== DEFAULT_CONFIG.timeDisplay) url.searchParams.set("time", cfg.timeDisplay);
+      if (cfg.venue !== DEFAULT_CONFIG.venue) url.searchParams.set("venue", cfg.venue);
+      if (cfg.city !== DEFAULT_CONFIG.city) url.searchParams.set("city", cfg.city);
+      if (cfg.note !== DEFAULT_CONFIG.note) url.searchParams.set("note", cfg.note);
+      if (cfg.quoteAuthor !== DEFAULT_CONFIG.quoteAuthor) url.searchParams.set("author", cfg.quoteAuthor);
+      return url.toString();
+    }
+
+    /**
+     * Render couple names with an italicized champagne ampersand if "&" or "and" is present
+     */
+    function formatCoupleNames(rawNames) {
+      const container = document.getElementById("display-names");
+      container.textContent = "";
+      const match = rawNames.match(/^(.*?)\s*(&|\band\b)\s*(.*)$/i);
+      if (match) {
+        const [, first, connector, second] = match;
+        container.appendChild(document.createTextNode(first + " "));
+        const span = document.createElement("span");
+        span.className = "italic font-normal text-champagne";
+        span.textContent = connector;
+        container.appendChild(span);
+        container.appendChild(document.createTextNode(" " + second));
+      } else {
+        container.textContent = rawNames;
+      }
+    }
+
+    /**
+     * Format the target date nicely for the stationery card
+     */
+    function formatReadableDate(isoString) {
+      const dateObj = new Date(isoString);
+      if (isNaN(dateObj.getTime())) return "Saturday, December 5, 2026";
+      return dateObj.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+    }
+
+    /**
+     * Apply currentConfig values across the DOM
+     */
+    function renderPageContent() {
+      document.title = `${currentConfig.names} — Engagement Countdown`;
+      document.getElementById("display-subtitle").textContent = currentConfig.subtitle;
+      formatCoupleNames(currentConfig.names);
+      document.getElementById("display-date").textContent = formatReadableDate(currentConfig.eventDateISO);
+      document.getElementById("display-time").textContent = currentConfig.timeDisplay;
+      document.getElementById("display-venue").textContent = currentConfig.venue;
+      document.getElementById("display-city").textContent = currentConfig.city;
+      document.getElementById("display-note").textContent = currentConfig.note;
+      document.getElementById("pill-song-title").textContent = currentConfig.songTitle || "Shagna Di Shab Aayi Re";
+
+      const authorEl = document.getElementById("display-quote-author");
+      if (currentConfig.quoteAuthor && currentConfig.quoteAuthor.trim() !== "") {
+        authorEl.textContent = `— ${currentConfig.quoteAuthor}`;
+        authorEl.classList.remove("hidden");
+      } else {
+        authorEl.classList.add("hidden");
+      }
+
+      updateCountdown();
+    }
+
+    /**
+     * Smoothly animate a digit change only when its value updates
+     */
+    function setDigitWithAnimation(elementId, newValue) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const formatted = String(newValue).padStart(2, "0");
+      if (el.textContent !== formatted) {
+        el.textContent = formatted;
+        el.classList.remove("digit-animate");
+        void el.offsetWidth; // trigger reflow
+        el.classList.add("digit-animate");
+      }
+    }
+
+    /**
+     * Live countdown calculation loop
+     */
+    function updateCountdown() {
+      const targetTime = new Date(currentConfig.eventDateISO).getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      const gridEl = document.getElementById("countdown-grid");
+      const bannerEl = document.getElementById("celebration-banner");
+
+      if (isNaN(targetTime) || diff <= 0) {
+        gridEl.classList.add("hidden");
+        bannerEl.classList.remove("hidden");
+        return;
+      }
+
+      gridEl.classList.remove("hidden");
+      bannerEl.classList.add("hidden");
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      setDigitWithAnimation("cd-days", days);
+      setDigitWithAnimation("cd-hours", hours);
+      setDigitWithAnimation("cd-minutes", minutes);
+      setDigitWithAnimation("cd-seconds", seconds);
+    }
+
+    /**
+     * Generate & download a universal .ics Calendar file for guests
+     */
+    function downloadCalendarICS() {
+      const startDate = new Date(currentConfig.eventDateISO);
+      if (isNaN(startDate.getTime())) {
+        showToast("Please set a valid date first");
+        return;
+      }
+      const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000);
+
+      const toICSDate = (d) =>
+        d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
+      const escapeICS = (str) =>
+        String(str).replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
+
+      const icsLines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Engagement Stationery//Countdown//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `UID:engagement-${startDate.getTime()}@savethedate`,
+        `DTSTAMP:${toICSDate(new Date())}`,
+        `DTSTART:${toICSDate(startDate)}`,
+        `DTEND:${toICSDate(endDate)}`,
+        `SUMMARY:${escapeICS(currentConfig.names + " — Engagement Celebration")}`,
+        `LOCATION:${escapeICS(currentConfig.venue + ", " + currentConfig.city)}`,
+        `DESCRIPTION:${escapeICS("We are thrilled to celebrate our engagement with you! " + currentConfig.note)}`,
+        "STATUS:CONFIRMED",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ];
+
+      const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${currentConfig.names.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-engagement.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast("Calendar invite (.ics) downloaded");
+    }
+
+    /**
+     * Copy text to clipboard using document.execCommand fallback for broad compatibility
+     */
+    function copyTextToClipboard(text, successMessage) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "absolute";
+      tempInput.style.left = "-9999px";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMessage || "Copied to clipboard");
+      } catch (err) {
+        showToast("Unable to copy automatically");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /**
+     * Non-blocking subtle toast feedback banner
+     */
+    function showToast(message) {
+      const toast = document.getElementById("toast-banner");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    /**
+     * Create gentle floating champagne dust motes in the background
+     */
+    function initFloatingParticles() {
+      const container = document.getElementById("particles-container");
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("span");
+        dot.className = "particle";
+        const size = Math.random() * 6 + 3;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.setProperty("--dur", `${(Math.random() * 7 + 7).toFixed(1)}s`);
+        dot.style.setProperty("--delay", `${(Math.random() * 5).toFixed(1)}s`);
+        container.appendChild(dot);
+      }
+    }
+
     /**
      * Self-contained Web Audio API Festive Instrumental Fallback
      * Plays automatically if `song.mp3` isn't present yet (e.g., in live preview),
