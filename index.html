@@ -166,7 +166,7 @@
 <body class="paper-texture min-h-screen flex flex-col justify-between relative selection:bg-champagne/20 selection:text-charcoal">
 
   <!-- HTML5 Background Celebration Song Player (Place `song.mp3` beside `index.html` on GitHub Pages) -->
-  <audio id="bg-music" loop preload="auto" src="song.mp3"></audio>
+  <audio id="bg-music" autoplay loop preload="auto" src="song.mp3"></audio>
 
   <!-- Ambient Floating Gold Dust Particles Container -->
   <div id="particles-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
@@ -175,20 +175,6 @@
   <div class="fixed -top-32 -left-32 w-96 h-96 rounded-full bg-blush/20 blur-3xl pointer-events-none z-0" aria-hidden="true"></div>
   <div class="fixed -bottom-32 -right-32 w-96 h-96 rounded-full bg-sage/15 blur-3xl pointer-events-none z-0" aria-hidden="true"></div>
 
-  <!-- Top Discreet Utility Bar (Celebration Song Toggle & Customize Gear) -->
-  <header class="relative z-20 w-full max-w-4xl mx-auto px-5 pt-5 sm:pt-7 flex items-center justify-between">
-    <div class="flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-charcoal-muted font-sans">
-      <span class="w-1.5 h-1.5 rounded-full bg-champagne inline-block"></span>
-      <span>Save The Date</span>
-    </div>
-
-    <div class="flex items-center gap-2.5">
-      <!-- Top Header Song Status Pill -->
-      <button
-        id="header-audio-btn"
-        type="button"
-        title="Play or Pause Celebration Song"
-        aria-label="Play or Pause Celebration Song"
   <!-- Top Discreet Utility Bar (Celebration Song Toggle) -->
   <header class="relative z-20 w-full max-w-4xl mx-auto px-5 pt-5 sm:pt-7 flex items-center justify-between">
     <div class="flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-charcoal-muted font-sans">
@@ -474,9 +460,395 @@
     /**
      * Parse optional URL query parameters so guests can open personalized links
      */
-// ... existing code ... -->
+    function loadConfigFromURL() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("names")) currentConfig.names = params.get("names");
+        if (params.get("subtitle")) currentConfig.subtitle = params.get("subtitle");
+        if (params.get("date")) currentConfig.eventDateISO = params.get("date");
+        if (params.get("time")) currentConfig.timeDisplay = params.get("time");
+        if (params.get("venue")) currentConfig.venue = params.get("venue");
+        if (params.get("city")) currentConfig.city = params.get("city");
+        if (params.get("song")) currentConfig.audioSrc = params.get("song");
+        if (params.get("songTitle")) currentConfig.songTitle = params.get("songTitle");
+        if (params.get("note")) currentConfig.note = params.get("note");
+        if (params.get("author")) currentConfig.quoteAuthor = params.get("author");
+      } catch (err) {
+        console.warn("Could not parse URL parameters:", err);
+      }
+    }
+
     /**
-     * Unlock audio gently on the visitor's very first tap/click anywhere on the invitation
+     * Build a clean shareable URL preserving active config
+     */
+    function buildShareableURL(cfg) {
+      const url = new URL(window.location.href.split("?")[0]);
+      if (cfg.names !== DEFAULT_CONFIG.names) url.searchParams.set("names", cfg.names);
+      if (cfg.eventDateISO !== DEFAULT_CONFIG.eventDateISO) url.searchParams.set("date", cfg.eventDateISO);
+      if (cfg.venue !== DEFAULT_CONFIG.venue) url.searchParams.set("venue", cfg.venue);
+      if (cfg.city !== DEFAULT_CONFIG.city) url.searchParams.set("city", cfg.city);
+      return url.toString();
+    }
+
+    /**
+     * Format the couple names with an italic gold ampersand
+     */
+    function formatCoupleHeading(rawNames) {
+      const escaped = rawNames
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      if (escaped.includes("&amp;")) {
+        return escaped.replace("&amp;", '<span class="italic font-normal text-champagne">&amp;</span>');
+      }
+      if (/\band\b/i.test(escaped)) {
+        return escaped.replace(/\band\b/i, '<span class="italic font-normal text-champagne">&amp;</span>');
+      }
+      return escaped;
+    }
+
+    /**
+     * Render all configuration fields onto the stationery card
+     */
+    function renderPageContent() {
+      document.title = `${currentConfig.names} — Engagement Countdown`;
+      document.getElementById("display-subtitle").textContent = currentConfig.subtitle;
+      document.getElementById("display-names").innerHTML = formatCoupleHeading(currentConfig.names);
+      document.getElementById("display-venue").textContent = currentConfig.venue;
+      document.getElementById("display-city").textContent = currentConfig.city;
+      document.getElementById("display-time").textContent = currentConfig.timeDisplay;
+      document.getElementById("pill-song-title").textContent = currentConfig.songTitle || "Shagna Di Shab Aayi Re";
+
+      const formattedNote = currentConfig.note.startsWith("“")
+        ? currentConfig.note
+        : `“${currentConfig.note}”`;
+      document.getElementById("display-note").textContent = formattedNote;
+
+      const authorEl = document.getElementById("display-quote-author");
+      if (currentConfig.quoteAuthor && currentConfig.quoteAuthor.trim() !== "") {
+        authorEl.textContent = `— ${currentConfig.quoteAuthor.replace(/^—\s*/, "")}`;
+        authorEl.classList.remove("hidden");
+      } else {
+        authorEl.classList.add("hidden");
+      }
+
+      const eventDateObj = new Date(currentConfig.eventDateISO);
+      if (!isNaN(eventDateObj.getTime())) {
+        const dateFormatter = new Intl.DateTimeFormat("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        });
+        document.getElementById("display-date").textContent = dateFormatter.format(eventDateObj);
+      }
+
+      updateCountdown();
+    }
+
+    /**
+     * Update a countdown digit element with a subtle entrance animation when value changes
+     */
+    function setDigitWithAnimation(elementId, newValueStr) {
+      const el = document.getElementById(elementId);
+      if (!el || el.textContent === newValueStr) return;
+      el.textContent = newValueStr;
+      el.classList.remove("digit-animate");
+      void el.offsetWidth;
+      el.classList.add("digit-animate");
+    }
+
+    /**
+     * Core countdown tick logic
+     */
+    function updateCountdown() {
+      const targetTime = new Date(currentConfig.eventDateISO).getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      const gridEl = document.getElementById("countdown-grid");
+      const bannerEl = document.getElementById("celebration-banner");
+
+      if (isNaN(targetTime) || diff <= 0) {
+        setDigitWithAnimation("cd-days", "00");
+        setDigitWithAnimation("cd-hours", "00");
+        setDigitWithAnimation("cd-minutes", "00");
+        setDigitWithAnimation("cd-seconds", "00");
+        gridEl.classList.add("hidden");
+        bannerEl.classList.remove("hidden");
+        return;
+      }
+
+      gridEl.classList.remove("hidden");
+      bannerEl.classList.add("hidden");
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const pad = (n) => String(n).padStart(2, "0");
+
+      setDigitWithAnimation("cd-days", days >= 100 ? String(days) : pad(days));
+      setDigitWithAnimation("cd-hours", pad(hours));
+      setDigitWithAnimation("cd-minutes", pad(minutes));
+      setDigitWithAnimation("cd-seconds", pad(seconds));
+    }
+
+    /**
+     * Show non-intrusive toast message
+     */
+    function showToast(message) {
+      const banner = document.getElementById("toast-banner");
+      const text = document.getElementById("toast-message");
+      text.textContent = message;
+
+      banner.classList.remove("opacity-0", "translate-y-3");
+      banner.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove("opacity-100", "translate-y-0");
+        banner.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    /**
+     * Copy text to clipboard reliably inside iframes or standard browsers
+     */
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Unable to copy link");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * Generate and download a standard .ics calendar invite file
+     */
+    function downloadCalendarICS() {
+      const start = new Date(currentConfig.eventDateISO);
+      if (isNaN(start.getTime())) {
+        showToast("Invalid event date");
+        return;
+      }
+      const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
+
+      const toICSDate = (dateObj) =>
+        dateObj.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
+      const locationStr = `${currentConfig.venue}, ${currentConfig.city}`;
+      const summaryStr = `${currentConfig.names} — Engagement Celebration`;
+      const descriptionStr = `Join us to celebrate the engagement of ${currentConfig.names} at ${locationStr}.`;
+
+      const icsLines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Engagement Countdown//Luxury Digital Stationery//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `UID:engagement-${Date.now()}@savethedate.local`,
+        `DTSTAMP:${toICSDate(new Date())}`,
+        `DTSTART:${toICSDate(start)}`,
+        `DTEND:${toICSDate(end)}`,
+        `SUMMARY:${summaryStr}`,
+        `LOCATION:${locationStr}`,
+        `DESCRIPTION:${descriptionStr}`,
+        "STATUS:CONFIRMED",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      const safeFilename = currentConfig.names.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-engagement.ics";
+      link.download = safeFilename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+
+      showToast("Calendar invite (.ics) downloaded");
+    }
+
+    /**
+     * Generate gentle floating gold dust particles in the background
+     */
+    function initFloatingParticles() {
+      const container = document.getElementById("particles-container");
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("span");
+        dot.className = "particle";
+        const size = 4 + Math.random() * 8;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.setProperty("--dur", `${7 + Math.random() * 8}s`);
+        dot.style.setProperty("--delay", `${-Math.random() * 8}s`);
+        container.appendChild(dot);
+      }
+    }
+
+    /**
+     * HTML5 Background Celebration Song Controller + Festive Instrumental Fallback
+     */
+    let isSongPlaying = false;
+    let fadeInterval = null;
+    let firstInteractionHandled = false;
+    let fallbackAudioCtx = null;
+    let fallbackTimer = null;
+    let isUsingFallback = false;
+
+    function syncAudioUI(playing) {
+      isSongPlaying = playing;
+
+      const headerEq = document.getElementById("header-eq");
+      const headerLabel = document.getElementById("header-audio-label");
+      const pillEq = document.getElementById("pill-eq");
+      const pillStatus = document.getElementById("pill-status-text");
+      const vinylDisc = document.getElementById("vinyl-disc");
+
+      if (playing) {
+        headerEq.classList.add("eq-playing");
+        headerLabel.textContent = "Playing";
+        pillEq.classList.add("eq-playing");
+        pillStatus.textContent = "Now Playing";
+        vinylDisc.classList.add("vinyl-spin");
+      } else {
+        headerEq.classList.remove("eq-playing");
+        headerLabel.textContent = "Play Song";
+        pillEq.classList.remove("eq-playing");
+        pillStatus.textContent = "Tap to Play Song";
+        vinylDisc.classList.remove("vinyl-spin");
+      }
+    }
+
+    function startFallbackMelody() {
+      stopFallbackMelody();
+      isUsingFallback = true;
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!fallbackAudioCtx) {
+        fallbackAudioCtx = new AudioContextClass();
+      }
+      if (fallbackAudioCtx.state === "suspended") {
+        fallbackAudioCtx.resume();
+      }
+
+      const notes = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 493.88, 440.00, 369.99, 329.63];
+      let step = 0;
+
+      const triggerNote = () => {
+        if (!isUsingFallback || !fallbackAudioCtx) return;
+        const now = fallbackAudioCtx.currentTime;
+        const freq = notes[step % notes.length];
+        step++;
+
+        const osc = fallbackAudioCtx.createOscillator();
+        const gain = fallbackAudioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.04, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+        osc.connect(gain);
+        gain.connect(fallbackAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.15);
+      };
+
+      triggerNote();
+      fallbackTimer = setInterval(triggerNote, 680);
+      syncAudioUI(true);
+    }
+
+    function stopFallbackMelody() {
+      isUsingFallback = false;
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+    }
+
+    function playBackgroundSong(isAutoUnlock = false) {
+      const audioEl = document.getElementById("bg-music");
+      if (!audioEl) return;
+
+      clearInterval(fadeInterval);
+      audioEl.volume = 0.05;
+
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            stopFallbackMelody();
+            syncAudioUI(true);
+            let vol = 0.05;
+            fadeInterval = setInterval(() => {
+              vol = Math.min(0.85, vol + 0.08);
+              audioEl.volume = vol;
+              if (vol >= 0.85) clearInterval(fadeInterval);
+            }, 90);
+          })
+          .catch(() => {
+            if (!isAutoUnlock) {
+              startFallbackMelody();
+            } else {
+              syncAudioUI(false);
+            }
+          });
+      }
+    }
+
+    function pauseBackgroundSong() {
+      const audioEl = document.getElementById("bg-music");
+      clearInterval(fadeInterval);
+      stopFallbackMelody();
+      if (audioEl) {
+        audioEl.pause();
+      }
+      syncAudioUI(false);
+    }
+
+    function toggleBackgroundSong() {
+      firstInteractionHandled = true;
+      if (isSongPlaying) {
+        pauseBackgroundSong();
+      } else {
+        playBackgroundSong(false);
+      }
+    }
+
+    function setAudioSource(src, autoPlayAfterLoad = false) {
+      const audioEl = document.getElementById("bg-music");
+      if (!audioEl || !src) return;
+      audioEl.src = src;
+      audioEl.load();
+      if (autoPlayAfterLoad) {
+        playBackgroundSong(false);
+      }
+    }
+
+    /**
+     * Unlock audio gently on the visitor's very first tap/scroll/keypress if the browser blocked immediate autoplay
      */
     function setupFirstInteractionAutoplay() {
       const unlockHandler = (e) => {
@@ -484,8 +856,10 @@
         firstInteractionHandled = true;
         // Avoid double-triggering if user clicked the dedicated music buttons directly
         if (
-          e.target.closest("#floating-music-pill") ||
-          e.target.closest("#header-audio-btn")
+          e &&
+          e.target &&
+          (e.target.closest("#floating-music-pill") ||
+            e.target.closest("#header-audio-btn"))
         ) {
           return;
         }
@@ -494,6 +868,8 @@
 
       document.addEventListener("click", unlockHandler, { once: true });
       document.addEventListener("touchstart", unlockHandler, { once: true, passive: true });
+      document.addEventListener("keydown", unlockHandler, { once: true });
+      window.addEventListener("scroll", unlockHandler, { once: true, passive: true });
     }
 
     // Initialize everything on DOMContentLoaded
@@ -502,26 +878,12 @@
       setAudioSource(currentConfig.audioSrc, false);
       initFloatingParticles();
       renderPageContent();
+
+      // Attempt immediate playback as soon as the page loads
+      playBackgroundSong(true);
+
+      // Fallback unlock on first interaction if browser autoplay policy requires a gesture
       setupFirstInteractionAutoplay();
 
       countdownInterval = setInterval(updateCountdown, 1000);
-
-      // Event Listeners
-      document.getElementById("download-ics-btn").addEventListener("click", downloadCalendarICS);
-
-      document.getElementById("copy-share-btn").addEventListener("click", () => {
-        const shareUrl = buildShareableURL(currentConfig);
-        copyTextToClipboard(shareUrl, "Shareable invitation link copied");
-      });
-
-      document.getElementById("header-audio-btn").addEventListener("click", toggleBackgroundSong);
-      document.getElementById("floating-music-pill").addEventListener("click", toggleBackgroundSong);
-
-      // Handle audio load errors gracefully
-      document.getElementById("bg-music").addEventListener("error", () => {
-        syncAudioUI(false);
-      });
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
