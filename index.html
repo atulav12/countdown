@@ -650,7 +650,7 @@
         </p>
 
         <!-- INTERACTIVE "LIGHT A DIYA" RITUAL -->
-        <div class="w-full max-w-lg bg-alabaster/90 rounded-xl border border-champagne/30 p-5 sm:p-6 mb-8">
+        <div class="w-full max-w-lg bg-alabaster/90 rounded-xl border border-champagne/30 p-5 sm:p-6">
           <p data-i18n="diyaPrompt" class="font-sans text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-medium mb-3">
             Tap a Sacred Diya to Light Your Blessing
           </p>
@@ -696,46 +696,6 @@
             <span id="diya-counter" class="font-semibold text-champagne-dark not-italic">108</span>
             <span data-i18n="diyasLitLabel">Sacred Blessing Lamps Lit for Atul &amp; Shweta</span>
           </p>
-        </div>
-
-        <!-- LIVE BLESSINGS WALL (Aashirwad Pustika) -->
-        <div class="w-full max-w-lg text-left">
-          <div class="text-center mb-4">
-            <p data-i18n="wallEyebrow" class="font-sans text-[10px] uppercase tracking-[0.26em] text-champagne-dark font-medium">
-              Aashirwad Pustika
-            </p>
-            <h3 data-i18n="wallHeading" class="font-serif text-2xl sm:text-3xl text-charcoal">
-              Blessings Wall
-            </h3>
-          </div>
-
-          <form id="blessing-form" class="bg-alabaster/90 rounded-xl border border-champagne/30 p-4 sm:p-5 mb-5 space-y-3">
-            <input
-              id="guest-name-input"
-              type="text"
-              maxlength="60"
-              required
-              placeholder="Your Name / Family (e.g., Sharma Family)"
-              class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF8] border border-champagne/35 font-sans text-xs text-charcoal placeholder:text-charcoal-muted/60 focus:outline-none focus:border-champagne"
-            />
-            <textarea
-              id="guest-wish-input"
-              rows="2"
-              maxlength="220"
-              required
-              placeholder="Write a warm blessing for Atul & Shweta..."
-              class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF8] border border-champagne/35 font-serif text-base text-charcoal placeholder:text-charcoal-muted/60 focus:outline-none focus:border-champagne resize-none"
-            ></textarea>
-            <button
-              type="submit"
-              class="w-full py-2.5 px-5 rounded-full bg-charcoal text-alabaster hover:bg-champagne-dark transition-all duration-300 font-sans text-[11px] uppercase tracking-[0.2em] cursor-pointer"
-            >
-              <span data-i18n="postBlessingBtn">Offer Blessing on Wall</span>
-            </button>
-          </form>
-
-          <!-- Rendered Blessings List -->
-          <div id="blessings-list" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
@@ -814,9 +774,6 @@
         heritageDesc: "Amidst the timeless grace of Awadh, join us as two families unite in celebration.",
         diyaPrompt: "Tap a Sacred Diya to Light Your Blessing",
         diyasLitLabel: "Sacred Blessing Lamps Lit for Atul & Shweta",
-        wallEyebrow: "Aashirwad Pustika",
-        wallHeading: "Blessings Wall",
-        postBlessingBtn: "Offer Blessing on Wall",
         footerNote: "We seek your presence & blessings on this auspicious occasion"
       },
       hi: {
@@ -853,9 +810,6 @@
         heritageDesc: "अवध की पावन परंपरा के मध्य दो परिवारों के मधुर मिलन के साक्षी बनें।",
         diyaPrompt: "अपना आशीर्वाद प्रज्वलित करने हेतु दीप स्पर्श करें",
         diyasLitLabel: "मंगल दीप अतुल एवं श्वेता के लिए प्रज्वलित",
-        wallEyebrow: "आशीर्वाद पुस्तिका",
-        wallHeading: "शुभकामना पटल",
-        postBlessingBtn: "शुभकामना अंकित करें",
         footerNote: "इस मांगलिक अवसर पर आपकी उपस्थिति एवं आशीर्वाद की अभिलाषा है"
       }
     };
@@ -900,14 +854,6 @@
       TRANSLATIONS.hi.inviteLine = `${meta.hiPair} के शुभ सगाई समारोह में आपकी गरिमामयी उपस्थिति सादर प्रार्थनीय है`;
       TRANSLATIONS.hi.hostFamilies = `${meta.hiPair} के परिवारजन`;
       TRANSLATIONS.hi.diyasLitLabel = `मंगल दीप ${meta.hiPair} के लिए प्रज्वलित`;
-
-      const wishInput = document.getElementById("guest-wish-input");
-      if (wishInput) {
-        wishInput.placeholder =
-          currentLang === "hi"
-            ? `${meta.hiPair} के लिए अपनी शुभकामना लिखें...`
-            : `Write a warm blessing for ${meta.enPair}...`;
-      }
     }
 
     function loadConfigFromURL() {
@@ -942,52 +888,19 @@
 
       const namesEl = document.getElementById("display-names");
       const curtainTitleEl = document.getElementById("curtain-title");
-      const nameInput = document.getElementById("guest-name-input");
-      const wishInput = document.getElementById("guest-wish-input");
 
       if (lang === "hi") {
         namesEl.innerHTML = meta.hiHtml;
         if (curtainTitleEl) curtainTitleEl.textContent = meta.hiPair;
         document.getElementById("display-date").textContent = "शनिवार, 5 दिसम्बर 2026";
-        if (nameInput) nameInput.placeholder = "आपका नाम / परिवार (जैसे: शर्मा परिवार)";
-        if (wishInput) wishInput.placeholder = `${meta.hiPair} के लिए अपनी शुभकामना लिखें...`;
         document.getElementById("lang-hi-btn").className = "px-3.5 py-1 rounded-full font-devanagari text-sm bg-charcoal text-alabaster transition-all cursor-pointer";
         document.getElementById("lang-en-btn").className = "px-3 py-1 rounded-full font-sans text-[10px] uppercase tracking-[0.16em] text-charcoal-muted hover:text-charcoal transition-all cursor-pointer";
       } else {
         namesEl.innerHTML = meta.enHtml;
         if (curtainTitleEl) curtainTitleEl.textContent = meta.enPair;
         document.getElementById("display-date").textContent = "Saturday, December 5, 2026";
-        if (nameInput) nameInput.placeholder = "Your Name / Family (e.g., Sharma Family)";
-        if (wishInput) wishInput.placeholder = `Write a warm blessing for ${meta.enPair}...`;
         document.getElementById("lang-en-btn").className = "px-3 py-1 rounded-full font-sans text-[10px] uppercase tracking-[0.16em] bg-charcoal text-alabaster transition-all cursor-pointer";
-        document.getElementById("lang-hi-btn").className = "px-3.5 py-1 rounded-full font-devanagari text-sm text-charcoal-muted hover:text-charcoal transition-all cursor-pointer";
-      }
-    }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-
-      const namesEl = document.getElementById("display-names");
-      if (lang === "hi") {
-        namesEl.innerHTML = 'अतुल <span class="italic font-normal text-champagne">एवं</span> श्वेता';
-        namesEl.classList.add("font-devanagari");
-        document.getElementById("display-date").textContent = "शनिवार, 5 दिसम्बर 2026";
-        document.getElementById("lang-hi-btn").className = "px-3 py-1 rounded-full font-devanagari text-xs bg-charcoal text-alabaster transition-all cursor-pointer";
-        document.getElementById("lang-en-btn").className = "px-3 py-1 rounded-full font-sans text-[10px] uppercase tracking-[0.16em] text-charcoal-muted hover:text-charcoal transition-all cursor-pointer";
-      } else {
-        namesEl.innerHTML = 'Atul <span class="italic font-normal text-champagne">&amp;</span> Shweta';
-        namesEl.classList.remove("font-devanagari");
-        document.getElementById("display-date").textContent = "Saturday, December 5, 2026";
-        document.getElementById("lang-en-btn").className = "px-3 py-1 rounded-full font-sans text-[10px] uppercase tracking-[0.16em] bg-charcoal text-alabaster transition-all cursor-pointer";
-        document.getElementById("lang-hi-btn").className = "px-3 py-1 rounded-full font-devanagari text-xs text-charcoal-muted hover:text-charcoal transition-all cursor-pointer";
+        document.getElementById("lang-hi-btn").className = "px-3 py-1 rounded-full font-devanagari text-sm text-charcoal-muted hover:text-charcoal transition-all cursor-pointer";
       }
     }
 
@@ -1350,78 +1263,6 @@
     }
 
     /**
-     * Live Blessings Wall (Aashirwad Pustika)
-     */
-    function initBlessingsWall() {
-      const meta = getCoupleMeta();
-      const listEl = document.getElementById("blessings-list");
-      const formEl = document.getElementById("blessing-form");
-      const nameInput = document.getElementById("guest-name-input");
-      const wishInput = document.getElementById("guest-wish-input");
-
-      const defaultWishes = [
-        {
-          name: "Elders & Family",
-          wish: `May Lord Ganesha bless ${meta.enPair} with endless joy, prosperity, and lifelong companionship.`
-        },
-        {
-          name: "Friends from Lucknow",
-          wish: "Heartiest congratulations! Counting down the days to celebrate with you both at Hotel Bandhan."
-        }
-      ];
-
-      let storedWishes = [];
-      try {
-        storedWishes = JSON.parse(localStorage.getItem("atul_shweta_wishes") || "[]");
-      } catch (_) {
-        storedWishes = [];
-      }
-
-      const allWishes = [...storedWishes, ...defaultWishes];
-
-      const renderWishes = () => {
-        listEl.innerHTML = "";
-        allWishes.forEach((entry) => {
-          const card = document.createElement("div");
-          card.className = "bg-alabaster/90 rounded-xl border border-champagne/25 px-4 py-3";
-
-          const wishP = document.createElement("p");
-          wishP.className = "font-serif italic text-base text-charcoal leading-snug";
-          wishP.textContent = `“${entry.wish}”`;
-
-          const authorP = document.createElement("p");
-          authorP.className = "font-sans text-[10px] uppercase tracking-[0.18em] text-champagne-dark mt-1.5";
-          authorP.textContent = `— ${entry.name}`;
-
-          card.appendChild(wishP);
-          card.appendChild(authorP);
-          listEl.appendChild(card);
-        });
-      };
-
-      renderWishes();
-
-      formEl.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const guestName = nameInput.value.trim();
-        const guestWish = wishInput.value.trim();
-        if (!guestName || !guestWish) return;
-
-        const newEntry = { name: guestName, wish: guestWish };
-        allWishes.unshift(newEntry);
-        storedWishes.unshift(newEntry);
-        try {
-          localStorage.setItem("atul_shweta_wishes", JSON.stringify(storedWishes.slice(0, 30)));
-        } catch (_) {}
-
-        nameInput.value = "";
-        wishInput.value = "";
-        renderWishes();
-        triggerBlessingShower(true);
-      });
-    }
-
-    /**
      * Scroll-Triggered Chapter Reveals
      */
     function initScrollReveals() {
@@ -1445,7 +1286,6 @@
       initFloatingParticles();
       updateCountdown();
       initDiyaRitual();
-      initBlessingsWall();
       initScrollReveals();
       setupTouchAudioToggle();
 
